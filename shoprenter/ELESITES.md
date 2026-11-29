@@ -1,5 +1,23 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
+## ÉLESÍTVE – 2026-11-29 21:45: PIRI Mama forró itala 0% – elfogyott (aktív téma: „Kontyos 16”, `paris_18`)
+- Kérés (Artúr): a forró ital legyen elfogyott, ne lehessen rendelni – úgy, mint a Klára áfonyánál („Elfogyott” + letiltott „Értesítést kérek”).
+- Admin (termék #487, Forró_Itala): Raktár 1 és Raktár 2 készlet 1000 → 0 (megjelenített 2000 → 0), „Nincs készleten állapot”: Jelenleg nem elérhető → **Nincs raktáron**
+  („Elfogyott” állapot nincs a boltban). A termék Engedélyezett marad. Ellenőrizve: a Shoprenter a kosárba tételt elutasítja (a kosár üres marad).
+  Visszakapcsolás: a két raktárkészlet visszaírása + `catalog.json` `avail: true` + kiadás.
+- Repó: `catalog.json` `avail: false`; `src/pirimama.py` – a landing termékkártyája és JSON-LD-je figyeli az `avail`-t (Elfogyott / Hamarosan újra elérhető +
+  letiltott „Értesítést kérek”); `src/pdp.py` – a PIRI- és a Don-elrendezés ragadós kosársávja (`pd-buybar`, `has-buybar`) elfogyott terméknél nem jelenik meg.
+- Kiadás 1: „Kontyos 15” (`paris_17`, a `paris_16` másolata): `ky-p-piri-mama-forro-itala-0`, `ky-page-forralt` (kártya: Elfogyott, „+” nélkül), `ky-page-pirimama`.
+  Az élő tartalom mindhárom fájlnál bájtra egyezett a 5129cd4-gyel → célzott csere, szerverről visszaolvasva egyezik. Mérés közben derült ki a termékoldal ragadós
+  „Kosárba” sávja → Kiadás 2: „Kontyos 16” (`paris_18`, a `paris_17` másolata), csak a `ky-p-piri-mama-forro-itala-0` (sáv és `has-buybar` nélkül).
+- Mérés: anonim asztali + iPhone lekérés (forró ital, /pirimama, /forralt-bor, klasszikus PIRI, Klára áfonya, főoldal) mind `paris_18`; a forró italnak sehol nincs
+  `data-add` gombja, a klasszikus PIRI ragadós sávja megmaradt. Chrome: termékoldal és /pirimama-kártya rendben. Cache-törlés nem kellett.
+- Tanulság (fájlszerkesztő): a JS-es tartalomcsere után a „Mentés” gomb gyakran `disabled` marad; ami működött: egy (akár hatástalan) valódi kattintás a gombra,
+  aztán +„\n”-es csere, ~1,2 mp várakozás, vissza a pontos tartalomra (~1,2 mp) → a gomb aktív, a valódi kattintás ment („A fájl mentése sikeres.”).
+- Nem változott: a globális JS (`ky-live-bw1129m.js`) – az „Illik mellé” ajánlókban a forró ital nem szerepelt. A kereső-találatlistában (K.p) még megjelenhet „+” gombbal;
+  a kosár ilyenkor üres marad.
+- Következő kiadás alapja: friss másolat a `paris_18`-ból.
+
 ## ÉLESÍTVE – 2026-11-26 16:55: Don Cherry koktélsor ujjal húzható (aktív téma: „Kontyos 14”, `paris_16`)
 - Hiba (Artúr, telefonon): a koktélsor nem volt swipe-olható. Ok: érintésnél a böngésző a pointert implicit a megérintett koktélgombhoz köti; amikor a húzás
   elején `setPointerCapture`-rel átvettük a sorra, a gomb `lostpointercapture` eseménye felbuborékolt, és a kód húzásvégnek vette. Egérrel nincs implicit capture,

@@ -294,12 +294,17 @@ def build(B):
         if p.get('rating') and p.get('rcount'):
             stars = f'<p class="rt" aria-label="Értékelés: {p["rating"]} az 5-ből, {p["rcount"]} vélemény">★★★★★ {p["rating"].replace(".", ",")} · {p["rcount"]} vélemény</p>'
         url = f'termek/{p["id"]}.html'
+        if p['avail']:
+            buy = f'''<p class="pr"><b>{ft(p['price'])}</b><small>1 l · + 50 Ft betétdíj</small></p>
+<div class="ac"><button class="pm-btn dark" type="button" data-add="{p['id']}" aria-label="{e(p['name'])} kosárba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Kosárba</button>'''
+        else:
+            buy = f'''<p class="pr"><b>Elfogyott</b><small>Hamarosan újra elérhető</small></p>
+<div class="ac"><button class="pm-btn dark" type="button" disabled style="opacity:.55;cursor:not-allowed">Értesítést kérek</button>'''
         return f'''<article class="pm-card" style="--bg:{c['bg']};--bg2:{c['bg2']};--d:{i * .12:.2f}s" data-reveal>
 <img class="dk pm-twinkle" src="{r}img/deco/{c['deco']}.svg" alt="" aria-hidden="true" style="--delay:-{i}s"><img class="dk2 pm-float" src="{r}img/deco/snow-dots.svg" alt="" aria-hidden="true" style="--delay:-{i * 2}s">{tag}
 <h3>{e(c['t'])}</h3><p class="sb">{e(c['s'])}</p>
 <a class="bt" href="{r}{url}" aria-label="{e(p['name'])} – termékoldal"><img src="{r}{p['tight']}" alt="{e(p['name'])} 1 literes palack" width="376" height="1400" loading="lazy"></a>
-{stars}<p class="pr"><b>{ft(p['price'])}</b><small>1 l · + 50 Ft betétdíj</small></p>
-<div class="ac"><button class="pm-btn dark" type="button" data-add="{p['id']}" aria-label="{e(p['name'])} kosárba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Kosárba</button>
+{stars}{buy}
 <button class="pm-btn" type="button" data-pm-spec aria-expanded="false" aria-controls="pm-sp-{i}">Részletek</button></div>
 <div class="sp" id="pm-sp-{i}"><h4>{e(c['t'])} <span>{e(c['s'])}</span></h4><p>{e(p['short'])}</p><dl>{dl}</dl><p class="nt">{e(c['note'])}</p><a href="{r}{url}">Termékoldal és vélemények →</a></div>
 </article>'''
@@ -329,7 +334,7 @@ def build(B):
           'itemListElement': [{'@type': 'ListItem', 'position': n + 1, 'item': {
               '@type': 'Product', 'name': P[c['id']]['name'] + ' 1 l', 'image': P[c['id']]['img'], 'description': P[c['id']]['short'],
               'brand': {'@type': 'Brand', 'name': 'Kontyos'}, 'url': LIVE + LIVE_URL[c['id']],
-              'offers': {'@type': 'Offer', 'price': P[c['id']]['price'], 'priceCurrency': 'HUF', 'availability': 'https://schema.org/InStock',
+              'offers': {'@type': 'Offer', 'price': P[c['id']]['price'], 'priceCurrency': 'HUF', 'availability': 'https://schema.org/' + ('InStock' if P[c['id']]['avail'] else 'OutOfStock'),
                          'url': LIVE + LIVE_URL[c['id']]}}} for n, c in enumerate(CARDS)]}
 
     pg = B.head('PIRI Mama forralt bor – a tél fűszereivel | Kontyos',

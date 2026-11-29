@@ -322,7 +322,7 @@ def t_piri(p):
 <section class="sec pk-fblock pd-fpack"><div class="wrap" style="display:flex;flex-direction:column;gap:22px"><p class="kicker">PIRI Mama</p><h2 class="h2" style="font-size:clamp(26px,3vw,40px)">Forralt csomag</h2>
 <div class="packs-grid">{_('pack_box')(_('SP')['forralt-6'], r, primary=True)}</div></div></section>
 '''
-    return dict(html=html + legal_strip(p), page='#111833', ink='#1B2A5C', theme='pill', bar=buybar(p, dict(c, barline='#DBB879')))
+    return dict(html=html + legal_strip(p), page='#111833', ink='#1B2A5C', theme='pill', bar=buybar(p, dict(c, barline='#DBB879')) if p['avail'] else '')
 
 
 # ---------------------------------------------------------------- DON CHERRY (TermekDon.dc)
@@ -353,7 +353,7 @@ def t_don(p):
 <section class="pd-dpair"><div class="pd-wrap"><img src="{r}{pair['tight']}" alt="{e(pair['name'])}" loading="lazy" class="{'jar' if not jar else ''}">
 <div><p class="pd-lab" style="color:#2E8C86;letter-spacing:.3em">A PÁRJA</p><h2>{e(pair['name'])}</h2><p>{pair_desc}</p>
 <div class="row"><b>{ft(pair['price'])}</b><button type="button" data-add="{pair['id']}">KOSÁRBA</button><a href="{pair['id']}.html">Részletek →</a></div></div></div></section>'''
-    return dict(html=html + legal_strip(p), page=ucfg(p)['bg'], ink='#2A1416', theme='pill', bar=buybar(p, dict(c, barline='#5FB8B3')))
+    return dict(html=html + legal_strip(p), page=ucfg(p)['bg'], ink='#2A1416', theme='pill', bar=buybar(p, dict(c, barline='#5FB8B3')) if p['avail'] else '')
 
 
 # ---------------------------------------------------------------- FRISS / SECCO / PÁLINKA (TermekFriss/Secco/Palinka.dc)
