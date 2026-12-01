@@ -79,7 +79,7 @@ SEASON_PACKS = [
     dict(id='bf-mini', name='Black Friday diszkontcsomag', price=12490, old=17520, free=False, limit=200,
          items=['friss-narancs', 'friss-eper', 'friss-malna', 'friss-meggy'], qty=2, tint='#FBE3D2'),
     dict(id='edes-unnepek', name='Édes Ünnepek Borcsomag', price=19900, old=22340, free=True,
-         items=['edes-eperbor', 'edes-meggybor', 'edes-oszibarackbor', 'edes-bodza-almabor', 'berry-secco', 'narancsos-piri-mama-forralt-bora'], tint='#FBE3E6', tag='FŐ AJÁNLAT'),
+         items=['edes-eperbor', 'edes-meggybor', 'edes-oszibarackbor', 'edes-bodza-almabor', 'berry-secco', 'piri-mama-forralt-bora'], tint='#FBE3E6', tag='FŐ AJÁNLAT'),  # 12-01: narancsos → klasszikus PIRI (a narancsos elfogy)
     dict(id='premium-advent', name='Prémium adventi borválogatás', price=28900, old=37430, free=True,
          items=['edes-eperbor', 'edes-ribizlibor', 'edes-kajszibor', 'edes-szilvabor', 'klara-edes-malnabor', 'don-cherry', 'don-cherry-gyumolcse', 'meggymag-parna'], tint='#EFE6D2', tag='PRÉMIUM AJÁNDÉK'),
     dict(id='konnyu-karacsony', name='Könnyű Karácsonyi Borcsomag', price=12900, old=15940, free=False,
@@ -525,7 +525,7 @@ def xmas_landing(r, phase, htag='h1', uid='x', full=True):
     eyebrow = 'ADVENT · DEC. 1-TŐL RENDELHETŐ' if pre else 'ADVENT ÉS KARÁCSONY · DEC. 1–22.'
     b = (hb(P['epres-piri-mama-forralt-bora'], r, 'clamp(290px,54vh,500px)', 0, '-10deg')
          + hb(P['don-cherry'], r, 'clamp(330px,64vh,590px)', 12, '3deg')
-         + hb(P['narancsos-piri-mama-forralt-bora'], r, 'clamp(280px,52vh,470px)', 12, '11deg'))
+         + hb(P['berry-secco'], r, 'clamp(280px,52vh,470px)', 12, '11deg'))  # 12-01: narancsos PIRI helyett (elfogy)
     packs = ''
     for pid in ('edes-unnepek', 'premium-advent', 'konnyu-karacsony'):
         sp = SP[pid]
@@ -618,7 +618,7 @@ def pack_hero(k, r):
          'ujbor': [(x, 'clamp(300px,58vh,540px)', f'{d}deg') for x, d in zip(UJBOR6, (-8, -3, 2, -2, 3, 8))],
          'bf': [('don-cherry', 'clamp(360px,70vh,640px)', '-6deg'), ('piri-mama-forralt-bora', 'clamp(350px,68vh,615px)', '3deg'), ('berry-secco', 'clamp(295px,57vh,515px)', '8deg')],
          'karacsony': [('piri-mama-forralt-bora', 'clamp(290px,54vh,500px)', '-10deg'), ('don-cherry', 'clamp(330px,64vh,590px)', '3deg'),
-                       ('narancsos-piri-mama-forralt-bora', 'clamp(290px,54vh,500px)', '6deg'), ('epres-piri-mama-forralt-bora', 'clamp(280px,52vh,470px)', '11deg')]}[k]
+                       ('berry-secco', 'clamp(290px,54vh,500px)', '6deg'), ('epres-piri-mama-forralt-bora', 'clamp(280px,52vh,470px)', '11deg')]}[k]  # 12-01: Berry Secco a narancsos PIRI helyett
     stage = ''.join(hb(P[pid], r, h, 0 if n == 0 else (-26 if k == 'ujbor' else 12), rot) for n, (pid, h, rot) in enumerate(B))
     cls = {'bf': ' lp-bf', 'karacsony': ' lp-xmas', 'ujbor': ' has-fruit'}.get(k, '')
     return f'''<section class="hero pk-hero{cls}" data-season="{k}" style="--hbg:{c['bg']};--hfg:{c['fg']};--hword:{c['hword']};--haccent:{c['acc']};--hctafg:{c['ctafg']}">
