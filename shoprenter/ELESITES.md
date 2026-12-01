@@ -1,5 +1,13 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
+## ÉLESÍTVE – 2026-12-01 17:35: Édes Ünnepek – klasszikus PIRI a narancsos helyett; karácsonyi herók: Berry Secco (aktív téma: „Kontyos 17”, `paris_19`)
+- Kérés (Artúr): a narancsos PIRI Mama elfogy → az Édes Ünnepek csomagban mindenhol a klasszikus (sötétkék címkés) PIRI Mama forralt bora; a herókban a narancsos helyett a kék, erdei gyümölcsös Berry Secco.
+- Repó (845f8aa): `SEASON_PACKS` edes-unnepek tétel; `xmas_landing` hero (Epres PIRI, Don, **Berry Secco**); `PK_HERO['karacsony']` (klasszikus PIRI, Don, **Berry Secco**, Epres PIRI); `img/csomag/pack-edes-unnepek.webp` újragenerálva. Ár változatlan (22 340 → 19 900 Ft, mindkét PIRI 2 190 Ft).
+- Admin, termék #522: Ismertető HU+EN: „PIRI Mama narancsos forralt bora 1 l” → „PIRI Mama forralt bora 1 l”; főkép `product/Kontyos2026/kontyos-edes-unnepek-v2.jpg` → `kontyos-edes-unnepek-v3.jpg` (1059×1059, fehér alap; a fájlkezelő dropzone-ja a gyökérbe töltötte fel, nem a Kontyos2026 mappába). A csomag készlete nincs a palackokhoz kötve (1000-es helykitöltő), ott nem kellett módosítás.
+- Kiadás: „Kontyos 17” (`paris_19`, a `paris_18` másolata): `ky-home`, `ky-page-karacsony`, `ky-page-csomagok` – célzott blokkcsere (hb-palack + edes-unnepek kártya), az élő tartalomban minden régi blokk pontosan a várt számban volt; szerverről visszaolvasva egyezik. A forralt szezon herói (narancsos palackok) és a PIRI 5 palackos csomag nem változott.
+- Mérés: főoldal, /karacsonyi-ajandek-bor, /kedvezmenyek/csomagajanlatok, /edes-unnepek-borcsomag-522 – asztali + iPhone, mind `paris_19`; a kártyákon és a karácsonyi herókban 0 narancsos, Berry Secco a herókban, a termékoldalon a v3 kép és az új lista. Chrome-ban vizuálisan is rendben. Cache-törlés nem kellett.
+- Következő kiadás alapja: friss másolat a `paris_19`-ből.
+
 ## ÉLESÍTVE – 2026-11-29 21:45: PIRI Mama forró itala 0% – elfogyott (aktív téma: „Kontyos 16”, `paris_18`)
 - Kérés (Artúr): a forró ital legyen elfogyott, ne lehessen rendelni – úgy, mint a Klára áfonyánál („Elfogyott” + letiltott „Értesítést kérek”).
 - Admin (termék #487, Forró_Itala): Raktár 1 és Raktár 2 készlet 1000 → 0 (megjelenített 2000 → 0), „Nincs készleten állapot”: Jelenleg nem elérhető → **Nincs raktáron**
