@@ -1,5 +1,21 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
+## ÉLESÍTVE – 2026-12-05 ~18:05: PIRI Mama forraltbor csomag (5 palack) rejtve – mindenhonnan (aktív téma: „Kontyos 18”, `paris_20`)
+- Kérés (Artúr): a forralt csomag kerüljön le a weboldal minden részéről, legyen láthatatlan.
+- Repó (4b12b7a): `HIDDEN_PACKS = {'forralt-6'}` a `src/build.py`-ban; ha benne van, kimarad: /forralt-bor „Forraltbor-csomag” blokk, Csomagajánlatok forralt-szezon csomagblokk
+  (a forralt hero „A csomagok →” az Újbor-blokkra ugrik, `id="pk-forralt"`) és „Forralt csomag” blokk, /pirimama csomag-kártya (csak a bögre marad, `.pm-ups.one` középre),
+  4 PIRI termékoldal „Forralt csomag” szekciója, `catalog.js`, `llms.txt`.
+- Kiadás: „Kontyos 18” (`paris_20`, a `paris_19` másolata), 7 snippet: `ky-page-forralt`, `ky-page-pirimama`, 4× `ky-p-…piri…` (élő = 2a99d7f, bájtra) + `ky-page-csomagok`
+  (élőben eltért a repótól → célzott blokk-kivágás az élő tartalmon, ugyanaz a transzformáció a repó előző verzióján bájtra a 4b12b7a-t adja). Szerverről visszaolvasva egyezik.
+- Admin: termék #535 (KY-PIRI-5) **Letiltott** (nem törölve) → kategória-lista, kereső, sitemap, Merchant/Meta feed kiveszi; a termékoldal „A termék nem található!”.
+  Tartalmi oldal 76 (/forralt-bor): meta description „…valamint alkoholmentes forró ital.”; a cím mező üres volt, a mentéshez kötelező → „Forralt bor” (HU+EN), így az og:title is ez.
+- Mérés: asztali + iPhone (főoldal, /forralt-bor, /pirimama, Csomagajánlatok, Kedvezmények, 4 PIRI + bögre termékoldal, karácsony, kereső „forralt”/„csomag”) mind `paris_20`,
+  `forralt-6` / KY-PIRI-5 / „forraltbor csomag” 0 találat. Chrome-ban vizuálisan rendben. Cache-törlés nem kellett.
+- Nyitott: az élő `llms.txt` (`/custom/kontyos/image/data/llms.txt?v=2`, fájlkezelő) még listázza a csomagot – a repó `llms.txt`-je javítva, fel kell tölteni.
+  A globális `ky-live-bw1129m.js` katalógusában bent maradt (adat, nem jelenik meg; kosárba úgysem tehető).
+- Visszakapcsolás: `HIDDEN_PACKS`-ból törlés + build + a 7 snippet kiadása + #535 Engedélyezett + oldal 76 meta.
+- Következő kiadás alapja: friss másolat a `paris_20`-ból.
+
 ## ÉLESÍTVE – 2026-12-01 17:35: Édes Ünnepek – klasszikus PIRI a narancsos helyett; karácsonyi herók: Berry Secco (aktív téma: „Kontyos 17”, `paris_19`)
 - Kérés (Artúr): a narancsos PIRI Mama elfogy → az Édes Ünnepek csomagban mindenhol a klasszikus (sötétkék címkés) PIRI Mama forralt bora; a herókban a narancsos helyett a kék, erdei gyümölcsös Berry Secco.
 - Repó (845f8aa): `SEASON_PACKS` edes-unnepek tétel; `xmas_landing` hero (Epres PIRI, Don, **Berry Secco**); `PK_HERO['karacsony']` (klasszikus PIRI, Don, **Berry Secco**, Epres PIRI); `img/csomag/pack-edes-unnepek.webp` újragenerálva. Ár változatlan (22 340 → 19 900 Ft, mindkét PIRI 2 190 Ft).
