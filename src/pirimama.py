@@ -155,6 +155,7 @@ CSS = r'''
 /* csomag + bögre */
 .pm .pm-ups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid rgba(219,184,121,.16)}
 @media (max-width:860px){.pm .pm-ups{grid-template-columns:1fr}}
+.pm .pm-ups.one{grid-template-columns:minmax(0,680px);justify-content:center}
 .pm .pm-up{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);padding:clamp(24px,3vw,40px) clamp(20px,4vw,56px);border-bottom:1px solid rgba(219,184,121,.16)}
 .pm .pm-up+.pm-up{border-left:1px solid rgba(219,184,121,.16)}
 @media (max-width:860px){.pm .pm-up+.pm-up{border-left:0}}
@@ -310,12 +311,14 @@ def build(B):
 </article>'''
 
     pack = B.SP['forralt-6']
-    mug = P['piri-mama-bogreje']
-    ups = f'''<div class="pm-ups">
-<div class="pm-up" data-reveal><a class="im" href="{r}csomagok.html" aria-label="{e(pack['name'])}"><img src="{r}img/csomag/pack-forralt-6.webp" alt="{e(pack['name'])}" loading="lazy"></a>
+    fhid = 'forralt-6' in B.HIDDEN_PACKS  # rejtett forralt csomag (2026-12-05): csak a bögre marad
+    packup = '' if fhid else f'''<div class="pm-up" data-reveal><a class="im" href="{r}csomagok.html" aria-label="{e(pack['name'])}"><img src="{r}img/csomag/pack-forralt-6.webp" alt="{e(pack['name'])}" loading="lazy"></a>
 <div class="tx"><span class="k">Csomagban olcsóbb</span><b>{e(pack['name'])}</b><span class="ds">3 klasszikus, 1 epres és 1 narancsos PIRI Mama.</span><span class="p">{ft(pack['price'])}<s>{ft(pack['old'])}</s></span>
 <button class="pm-btn gold" type="button" data-add="forralt-6">Kosárba</button></div></div>
-<div class="pm-up" data-reveal style="--d:.12s"><a class="im" href="{r}termek/{mug['id']}.html" aria-label="{e(mug['name'])}"><img src="{r}{mug['tight']}" alt="{e(mug['name'])}" loading="lazy"></a>
+'''
+    mug = P['piri-mama-bogreje']
+    ups = f'''<div class="pm-ups{' one' if fhid else ''}">
+{packup}<div class="pm-up" data-reveal style="--d:.12s"><a class="im" href="{r}termek/{mug['id']}.html" aria-label="{e(mug['name'])}"><img src="{r}{mug['tight']}" alt="{e(mug['name'])}" loading="lazy"></a>
 <div class="tx"><span class="k">Hozzá illik</span><b>{e(mug['name'])}</b><span class="ds">Hőálló üvegbögre – a vásári hangulathoz otthon is.</span><span class="p">{ft(mug['price'])}</span>
 <button class="pm-btn" type="button" data-add="{mug['id']}">Kosárba</button></div></div></div>'''
 
@@ -398,7 +401,7 @@ def build(B):
 <div class="l"><div class="pm-sc" data-reveal><img class="st pm-twinkle" src="{r}img/pirimama/csillag-arany.svg" alt="" aria-hidden="true">
 <h2>Webshop</h2><h3>Az ünnep ízei,<br>egyenesen hozzád.</h3>
 <p>PIRI Mama forralt borai és a Kontyos gyümölcsborai egy helyen. Találd meg az ünnepi kedvencedet – 25 000 Ft felett ingyen szállítunk.</p>
-<div class="bb"><a class="pm-btn gold" href="#termekek">Rendeld meg otthonra!</a><a class="pm-btn" href="{r}forralt-bor.html">Összes forralt bor és csomag</a></div></div></div>
+<div class="bb"><a class="pm-btn gold" href="#termekek">Rendeld meg otthonra!</a><a class="pm-btn" href="{r}forralt-bor.html">Összes forralt bor{"" if "forralt-6" in B.HIDDEN_PACKS else " és csomag"}</a></div></div></div>
 <div class="r"><div class="ct" id="kapcsolat" data-reveal><h2>Kapcsolat</h2>
 <ul><li><a href="tel:+36300945042">+36 30 094 5042</a></li><li><a href="mailto:webshop@kontyos.hu">webshop@kontyos.hu</a></li><li>6773 Klárafalva, Kossuth u. 183.</li></ul>
 <div class="pm-nl"><p class="k">Hírlevél</p><b>−5% az első rendelésedből</b><p class="d">Iratkozz fel: a kuponkódot azonnal küldjük, mellé szezonális ajánlatok és új ízek – elsőként.</p>

@@ -72,6 +72,9 @@ LINE_LABEL = {'klasszikus': 'Klasszikus gyümölcsbor', 'klara': 'Klára prémiu
 # old = listaár (a tételek egyedi árainak összege), price = végleges csomagár, free = ingyenes szállítás
 UJBOR6 = ['edes-eperbor', 'edes-oszibarackbor', 'edes-bodza-almabor', 'szaraz-meggybor', 'friss-narancs', 'berry-secco-tonic']
 FORRALT6 = ['piri-mama-forralt-bora'] * 3 + ['epres-piri-mama-forralt-bora', 'narancsos-piri-mama-forralt-bora']
+# Rejtett csomagok (Artúr, 2026-12-05): a webshop minden felületéről kikerülnek, a termék az adminban Letiltott.
+# Visszakapcsolás: törlés ebből a halmazból + a termék engedélyezése + kiadás (ky-page-forralt, ky-page-csomagok, ky-page-pirimama, 4 PIRI termékoldal).
+HIDDEN_PACKS = {'forralt-6'}
 SEASON_PACKS = [
     dict(id='ujbor-valogatas', name='Újbor-válogatás – 6 palack', price=18900, old=22340, free=True, items=UJBOR6, tint='#F6E1E4'),
     dict(id='bf-premium', name='Black Friday Prémium', price=24900, old=35320, free=True, limit=40,
@@ -183,6 +186,8 @@ def write_catalog_js():
                             sub=LINE_LABEL.get(p['line'], ''), tint=p['arch'] if p['line'] not in ('piri', 'friss', 'don') else '#F3EEE5',
                             free=False, ups=(pdp.partner_pool(p['id']) if p['line'] == 'partner' else [i for i in pdp.UPSELL.get(p['line'], lambda p: [])(p) if i in P and P[i]['avail'] and i != p['id']][:3]), rnd=p['line'] == 'partner', upg=[[i, o, ks] for i, o, ks in pdp.partner_cands(p['id'])] if p['line'] == 'partner' else None)
     for s in SEASON_PACKS:
+        if s['id'] in HIDDEN_PACKS:
+            continue
         first = P[s['items'][0]]
         page = ('csomagok.html' if s['id'] == 'ujbor-valogatas' else 'black-friday.html' if s['id'].startswith('bf')
                 else f"termek/{s['id']}.html" if s['id'] in ('don-kis', 'don-nagy') else 'termek/don-cherry.html' if s['id'].startswith('don-') else f"termek/{s['id']}.html" if s['id'].startswith('koktel-')
@@ -566,14 +571,12 @@ def forralt_page():
     r = ''
     s_ = dict(SEASONS[0], cta=('PIRI Mama forralt borok', 'forralt-bor.html#piri'))
     pg = head('Forralt bor – PIRI Mama forralt gyümölcsborok | Kontyos',
-              'PIRI Mama forralt gyümölcsborai egyliteres palackban: klasszikus, narancsos és epres forralt bor, alkoholmentes forró ital és forraltbor-csomag a klárafalvi Kontyos Borháztól.',
+              'PIRI Mama forralt gyümölcsborai egyliteres palackban: klasszikus, narancsos és epres forralt bor, alkoholmentes forró ital' + ('' if 'forralt-6' in HIDDEN_PACKS else ' és forraltbor-csomag') + ' a klárafalvi Kontyos Borháztól.',
               r, 'forralt', 'overlay-head')
     pg += header(r, 'forralt-bor.html') + '<main>' + season_hero(s_, r).replace('data-season="forralt"', 'data-season="forralt" data-keep', 1)
     pg += f'''<section class="sec" id="piri"><div class="wrap" style="display:flex;flex-direction:column;gap:22px"><p class="kicker">PIRI Mama</p><h2 class="h2">Forralt borok</h2>
 {cards(['piri-mama-forralt-bora', 'narancsos-piri-mama-forralt-bora', 'epres-piri-mama-forralt-bora', 'piri-mama-forro-itala-0'], r, 'cards cards-4 cards-big')}<a class="btn ghost" href="{r}pirimama.html" style="align-self:flex-start">PIRI Mama világa – történet, vásárok →</a></div></section>
-<section class="sec pk-fblock"><div class="wrap" style="display:flex;flex-direction:column;gap:22px"><p class="kicker">Csomagban</p><h2 class="h2">Forraltbor-csomag</h2>
-<div class="packs-grid">{pack_card(SP["forralt-6"], r)}</div></div></section>
-<section class="sec"><div class="wrap" style="display:flex;flex-direction:column;gap:22px"><p class="kicker">Hozzá</p><h2 class="h2">PIRI Mama bögréje</h2>
+{'' if 'forralt-6' in HIDDEN_PACKS else f'<section class="sec pk-fblock"><div class="wrap" style="display:flex;flex-direction:column;gap:22px"><p class="kicker">Csomagban</p><h2 class="h2">Forraltbor-csomag</h2>' + chr(10) + f'<div class="packs-grid">{pack_card(SP["forralt-6"], r)}</div></div></section>' + chr(10)}<section class="sec"><div class="wrap" style="display:flex;flex-direction:column;gap:22px"><p class="kicker">Hozzá</p><h2 class="h2">PIRI Mama bögréje</h2>
 {cards(['piri-mama-bogreje'], r, 'cards cards-4 cards-big')}</div></section>'''
     pg += fairs_strip(r) + newsletter() + '</main>' + footer(r)
     write('forralt-bor.html', pg)
@@ -633,7 +636,7 @@ def packs_page():
     utána a szezon csomagjai → Don Cherry → Forralt → állandó ajánlatok (páros, trió, pohár, párna)."""
     r = ''
     segs = '<span class="seg" aria-label="Szezon váltó">' + ''.join(f'<button type="button" data-season-btn="{s["k"]}">{s["lbl"]}</button>' for s in SEASONS) + '</span>'
-    pg = head('Ajándék és borcsomagok | Kontyos', 'Szezonális ajándékcsomagok, Don Cherry és PIRI Mama forralt csomagok, páros és trió borválogatások a Kontyos Borháztól.', r, 'csomagok', 'overlay-head', demo_extra=segs) + header(r, 'csomagok.html')
+    pg = head('Ajándék és borcsomagok | Kontyos', 'Szezonális ajándékcsomagok, Don Cherry ' + ('csomagok' if 'forralt-6' in HIDDEN_PACKS else 'és PIRI Mama forralt csomagok') + ', páros és trió borválogatások a Kontyos Borháztól.', r, 'csomagok', 'overlay-head', demo_extra=segs) + header(r, 'csomagok.html')
     H2 = 'style="font-size:clamp(26px,3vw,40px)"'
     UJSIDE = (f'<div class="pk-side"><div class="txt"><span class="eyebrow">Ajándék és csomagok · Újbor · nov. 5–23.</span><p class="t">Csomagban jobban megéri</p>'
               f'<p class="s"><b>Kóstoló csomag az idei év terméséből.</b><br>Hat palack az idei év terméséből, csomagáron.</p><a class="btn" href="#pk-allando">A csomagok →</a></div></div>')
@@ -642,12 +645,13 @@ def packs_page():
         return (f'<section data-season="{k}" class="pk-season {cls}" id="pk-{k}"><div class="wrap"><div class="hd"><p class="kicker">{kicker}</p><h2 class="h2" {H2}>{title}</h2></div>'
                 f'<div class="packs-grid">{"".join(pack_card(SP[i], r) for i in ids)}</div>{link}</div></section>')
     heroes = ''.join(pack_hero(k, r) for k in ('forralt', 'ujbor', 'bf', 'karacsony'))
-    seasonal = (season('forralt', 'pk-forralt', 'Most aktuális · forralt szezon', 'Forralt borok csomagban', ['forralt-6'], '')
-                + f'<section data-season="forralt" class="pk-season pk-ujbor">{fruit_burst(r, 16, 7, cls='right')}<div class="wrap"><div class="hd"><p class="kicker">Újbor · nov. 5–23.</p><h2 class="h2" {H2}>Újbor-válogatás</h2></div><div class="packs-grid">{pack_card(SP["ujbor-valogatas"], r)}{UJSIDE}</div></div></section>'
+    fhid = 'forralt-6' in HIDDEN_PACKS  # rejtett forralt csomag: a forralt szezon csomagblokkja kimarad, a hero „A csomagok →” az Újbor-blokkra ugrik
+    seasonal = (('' if fhid else season('forralt', 'pk-forralt', 'Most aktuális · forralt szezon', 'Forralt borok csomagban', ['forralt-6'], ''))
+                + f'<section data-season="forralt" class="pk-season pk-ujbor"{" id=" + chr(34) + "pk-forralt" + chr(34) if fhid else ""}>{fruit_burst(r, 16, 7, cls='right')}<div class="wrap"><div class="hd"><p class="kicker">Újbor · nov. 5–23.</p><h2 class="h2" {H2}>Újbor-válogatás</h2></div><div class="packs-grid">{pack_card(SP["ujbor-valogatas"], r)}{UJSIDE}</div></div></section>'
                 + season('ujbor', 'pk-ujbor', 'Most aktuális · nov. 5–23.', 'Újbor-válogatás', ['ujbor-valogatas'], f'').replace('</div><a', '</div>', 0).replace(pack_card(SP['ujbor-valogatas'], r) + '</div>', pack_card(SP['ujbor-valogatas'], r) + UJSIDE + '</div>', 1).replace('<div class="wrap">', fruit_burst(r, 16, 7, cls='right') + '<div class="wrap">', 1)
                 + season('bf', 'pk-bf', 'Most aktuális · Black Friday · nov. 23–29.', 'Black Friday csomagok', ['bf-premium', 'bf-mini'], f'<a class="pk-more" href="{r}black-friday.html">A Black Friday oldal →</a>')
                 + season('karacsony', 'pk-xmas', 'Most aktuális · advent és karácsony', 'Karácsonyi ajándékcsomagok', ['edes-unnepek', 'premium-advent', 'konnyu-karacsony'], f'<a class="pk-more" href="{r}karacsonyi-ajandek-bor.html">A karácsonyi oldal →</a>'))
-    forralt = (f'<section data-season="ujbor bf karacsony" class="sec pk-fblock"><div class="wrap" style="display:flex;flex-direction:column;gap:22px"><p class="kicker">PIRI Mama</p><h2 class="h2" {H2}>Forralt csomag</h2>'
+    forralt = '' if fhid else (f'<section data-season="ujbor bf karacsony" class="sec pk-fblock"><div class="wrap" style="display:flex;flex-direction:column;gap:22px"><p class="kicker">PIRI Mama</p><h2 class="h2" {H2}>Forralt csomag</h2>'
                f'<div class="packs-grid">{pack_card(SP["forralt-6"], r)}</div></div></section>')
     pg += f'''<main>{heroes}
 {seasonal}
@@ -1698,7 +1702,7 @@ def about_page():
 
 def main():
     global VER
-    pdp.bind(e=e, ft=ft, param=param, ingredients=ingredients, P=P, CAT=CAT, url=url, LINE_LABEL=LINE_LABEL, don_packs=don_packs, cocktail_packs=cocktail_packs, torta_block=torta_block, TXT=TXT, badge=badge, friss_cut=friss_cut, pack_box=pack_box, SP=SP, ALL_CK=ALL_CK, DON_ALL=DON_ALL, recipe_card=recipe_card)
+    pdp.bind(e=e, ft=ft, param=param, ingredients=ingredients, P=P, CAT=CAT, url=url, LINE_LABEL=LINE_LABEL, don_packs=don_packs, cocktail_packs=cocktail_packs, torta_block=torta_block, TXT=TXT, badge=badge, friss_cut=friss_cut, pack_box=pack_box, SP=SP, HIDDEN_PACKS=HIDDEN_PACKS, ALL_CK=ALL_CK, DON_ALL=DON_ALL, recipe_card=recipe_card)
     write_catalog_js()
     import hashlib
     h = hashlib.sha1()

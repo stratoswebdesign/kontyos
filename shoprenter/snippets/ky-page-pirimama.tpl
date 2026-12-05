@@ -113,6 +113,7 @@
 /* csomag + bögre */
 .pm .pm-ups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid rgba(219,184,121,.16)}
 @media (max-width:860px){.pm .pm-ups{grid-template-columns:1fr}}
+.pm .pm-ups.one{grid-template-columns:minmax(0,680px);justify-content:center}
 .pm .pm-up{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);padding:clamp(24px,3vw,40px) clamp(20px,4vw,56px);border-bottom:1px solid rgba(219,184,121,.16)}
 .pm .pm-up+.pm-up{border-left:1px solid rgba(219,184,121,.16)}
 @media (max-width:860px){.pm .pm-up+.pm-up{border-left:0}}
@@ -265,10 +266,7 @@
 <button class="pm-btn" type="button" data-pm-spec aria-expanded="false" aria-controls="pm-sp-3">Részletek</button></div>
 <div class="sp" id="pm-sp-3"><h4>Piri Mama <span>Forró itala 0%</span></h4><p>Valódi fűszerekkel ízesített forralt bor ízű 70 % - os gyümölcsital, a tél fűszerei mellett a meggy és a szilva dominál, ahogy Piri mama készíti. Felbontás után hűtőben tárolandó, 1 héten belül fogyasztandó !</p><dl><div><dt>Gyümölcs</dt><dd>Alma</dd></div><div><dt>Gyümölcstartalom</dt><dd>minimum 70 %</dd></div><div><dt>Alkoholtartalom</dt><dd>0%</dd></div><div><dt>Kiszerelés</dt><dd>1000 ml</dd></div><div><dt>Összetevők</dt><dd>gyümölcs sűrítmény (szőlő 23%, alma 19%, meggy 13%, narancs 13%, szilva 3%), szűrt ivóvíz, cukor, fahéj, szegfűszeg,savanyúságot szabályozó anyag citromsav, aromák (vanília, meggy),</dd></div><div><dt>tartósítószer</dt><dd>kálium–szorbát,nátrium–benzoát.</dd></div><div><dt>Ajánlott fogyasztási hőmérséklet</dt><dd>55 °C</dd></div><div><dt>Egységár</dt><dd>2 190 Ft/l</dd></div><div><dt>Minőségét megőrzi</dt><dd>címke szerint (6 hónap, száraz hűvös helyen tárolandó! Felbontás után hűtőben tárolandó,1 héten belül fogyasztandó!)</dd></div><div><dt>Energia</dt><dd>200 kJ / 47 kcal</dd></div><div><dt>Cukor</dt><dd>11,3 g</dd></div></dl><p class="nt">Melegen és hidegen is finom. Felbontás után hűtőben tárold, és egy héten belül fogyaszd el.</p><a href="/piri-mama-forro-itala-0-alc">Termékoldal és vélemények →</a></div>
 </article></div>
-<div class="pm-ups">
-<div class="pm-up" data-reveal><a class="im" href="/kedvezmenyek/csomagajanlatok" aria-label="PIRI Mama forraltbor csomag – 5 palack"><img src="https://stratoswebdesign.github.io/kontyos/img/csomag/pack-forralt-6.webp" alt="PIRI Mama forraltbor csomag – 5 palack" loading="lazy"></a>
-<div class="tx"><span class="k">Csomagban olcsóbb</span><b>PIRI Mama forraltbor csomag – 5 palack</b><span class="ds">3 klasszikus, 1 epres és 1 narancsos PIRI Mama.</span><span class="p">8 760 Ft<s>10 950 Ft</s></span>
-<button class="pm-btn gold" type="button" data-add="forralt-6" data-sku="KY-PIRI-5">Kosárba</button></div></div>
+<div class="pm-ups one">
 <div class="pm-up" data-reveal style="--d:.12s"><a class="im" href="/piri-mama-bogreje-032-l" aria-label="PIRI Mama bögréje 0,32 l"><img src="https://stratoswebdesign.github.io/kontyos/img/t/piri-mama-bogreje-032-l.webp" alt="PIRI Mama bögréje 0,32 l" loading="lazy"></a>
 <div class="tx"><span class="k">Hozzá illik</span><b>PIRI Mama bögréje 0,32 l</b><span class="ds">Hőálló üvegbögre – a vásári hangulathoz otthon is.</span><span class="p">2 490 Ft</span>
 <button class="pm-btn" type="button" data-add="piri-mama-bogreje" data-sku="piribögre">Kosárba</button></div></div></div>
@@ -317,7 +315,7 @@
 <div class="l"><div class="pm-sc" data-reveal><img class="st pm-twinkle" src="https://stratoswebdesign.github.io/kontyos/img/pirimama/csillag-arany.svg" alt="" aria-hidden="true">
 <h2>Webshop</h2><h3>Az ünnep ízei,<br>egyenesen hozzád.</h3>
 <p>PIRI Mama forralt borai és a Kontyos gyümölcsborai egy helyen. Találd meg az ünnepi kedvencedet – 25 000 Ft felett ingyen szállítunk.</p>
-<div class="bb"><a class="pm-btn gold" href="#termekek">Rendeld meg otthonra!</a><a class="pm-btn" href="/forralt-bor">Összes forralt bor és csomag</a></div></div></div>
+<div class="bb"><a class="pm-btn gold" href="#termekek">Rendeld meg otthonra!</a><a class="pm-btn" href="/forralt-bor">Összes forralt bor</a></div></div></div>
 <div class="r"><div class="ct" id="kapcsolat" data-reveal><h2>Kapcsolat</h2>
 <ul><li><a href="tel:+36300945042">+36 30 094 5042</a></li><li><a href="mailto:webshop@kontyos.hu">webshop@kontyos.hu</a></li><li>6773 Klárafalva, Kossuth u. 183.</li></ul>
 <div class="pm-nl"><p class="k">Hírlevél</p><b>−5% az első rendelésedből</b><p class="d">Iratkozz fel: a kuponkódot azonnal küldjük, mellé szezonális ajánlatok és új ízek – elsőként.</p>

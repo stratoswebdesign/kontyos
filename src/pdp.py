@@ -319,9 +319,9 @@ def t_piri(p):
 {info(p, c)}
 <section class="pd-video" aria-label="PIRI Mama videó"><video poster="{r}img/video/piri_split.webp" autoplay muted loop playsinline preload="metadata" aria-label="PIRI Mama forralt bora – osztott képernyős videó"><source src="{r}img/video/piri_split-720.mp4" type="video/mp4" media="(max-width:900px)"><source src="{r}img/video/piri_split-1080.mp4" type="video/mp4"></video></section>
 {reviews(p, c)}
-<section class="sec pk-fblock pd-fpack"><div class="wrap" style="display:flex;flex-direction:column;gap:22px"><p class="kicker">PIRI Mama</p><h2 class="h2" style="font-size:clamp(26px,3vw,40px)">Forralt csomag</h2>
+{'' if 'forralt-6' in _('HIDDEN_PACKS') else f'''<section class="sec pk-fblock pd-fpack"><div class="wrap" style="display:flex;flex-direction:column;gap:22px"><p class="kicker">PIRI Mama</p><h2 class="h2" style="font-size:clamp(26px,3vw,40px)">Forralt csomag</h2>
 <div class="packs-grid">{_('pack_box')(_('SP')['forralt-6'], r, primary=True)}</div></div></section>
-'''
+'''}'''
     return dict(html=html + legal_strip(p), page='#111833', ink='#1B2A5C', theme='pill', bar=buybar(p, dict(c, barline='#DBB879')) if p['avail'] else '')
 
 
