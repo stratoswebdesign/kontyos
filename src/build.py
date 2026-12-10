@@ -71,10 +71,10 @@ LINE_LABEL = {'klasszikus': 'Klasszikus gyümölcsbor', 'klara': 'Klára prémiu
 # minden más forrásnál (Artúr, 2026-11-06). Szezonális és koktélcsomagok: tartalom, ár és szállítás a táblázat szerint.
 # old = listaár (a tételek egyedi árainak összege), price = végleges csomagár, free = ingyenes szállítás
 UJBOR6 = ['edes-eperbor', 'edes-oszibarackbor', 'edes-bodza-almabor', 'szaraz-meggybor', 'friss-narancs', 'berry-secco-tonic']
-FORRALT6 = ['piri-mama-forralt-bora'] * 3 + ['epres-piri-mama-forralt-bora', 'narancsos-piri-mama-forralt-bora']
+FORRALT6 = ['epres-piri-mama-forralt-bora'] * 3 + ['piri-mama-forralt-bora', 'narancsos-piri-mama-forralt-bora']  # 12-10: új összetétel – 3 epres, 1 klasszikus (sötétkék), 1 narancsos
 # Rejtett csomagok (Artúr, 2026-12-05): a webshop minden felületéről kikerülnek, a termék az adminban Letiltott.
 # Visszakapcsolás: törlés ebből a halmazból + a termék engedélyezése + kiadás (ky-page-forralt, ky-page-csomagok, ky-page-pirimama, 4 PIRI termékoldal).
-HIDDEN_PACKS = {'forralt-6'}
+HIDDEN_PACKS = set()  # 12-10: a forralt csomag visszakerült (új összetétel, max. 60 db)
 SEASON_PACKS = [
     dict(id='ujbor-valogatas', name='Újbor-válogatás – 6 palack', price=18900, old=22340, free=True, items=UJBOR6, tint='#F6E1E4'),
     dict(id='bf-premium', name='Black Friday Prémium', price=24900, old=35320, free=True, limit=40,
@@ -91,7 +91,7 @@ SEASON_PACKS = [
          items=['don-cherry', 'don-cherry-gyumolcse'], tint='#D9EEF0', tag='KIS CSOMAG'),
     dict(id='don-nagy', name='Don Cherry nagy csomag', price=11600, old=12970, free=False,
          items=['don-cherry', 'don-cherry', 'don-cherry-gyumolcse'], tint='#D9EEF0', tag='NAGY CSOMAG'),
-    dict(id='forralt-6', name='PIRI Mama forraltbor csomag – 5 palack', price=8760, old=10950, free=False,
+    dict(id='forralt-6', name='PIRI Mama forraltbor csomag – 5 palack', price=8760, old=10950, free=False, limit=60,
          items=FORRALT6, tint='#FBE0CC', tag='FORRALT CSOMAG'),
     # Koktélcsomagok (Don Cherry oldal „Készítsd el otthon is!”, Csomagok – karácsony és Black Friday)
     dict(id='koktel-negroni', name='Don Cherry Negroni csomag', price=22990, old=25790, free=False, cocktail='Negroni',

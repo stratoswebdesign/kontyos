@@ -313,7 +313,7 @@ def build(B):
     pack = B.SP['forralt-6']
     fhid = 'forralt-6' in B.HIDDEN_PACKS  # rejtett forralt csomag (2026-12-05): csak a bögre marad
     packup = '' if fhid else f'''<div class="pm-up" data-reveal><a class="im" href="{r}csomagok.html" aria-label="{e(pack['name'])}"><img src="{r}img/csomag/pack-forralt-6.webp" alt="{e(pack['name'])}" loading="lazy"></a>
-<div class="tx"><span class="k">Csomagban olcsóbb</span><b>{e(pack['name'])}</b><span class="ds">3 klasszikus, 1 epres és 1 narancsos PIRI Mama.</span><span class="p">{ft(pack['price'])}<s>{ft(pack['old'])}</s></span>
+<div class="tx"><span class="k">Csomagban olcsóbb</span><b>{e(pack['name'])}</b><span class="ds">3 epres, 1 klasszikus és 1 narancsos PIRI Mama.</span><span class="p">{ft(pack['price'])}<s>{ft(pack['old'])}</s></span>
 <button class="pm-btn gold" type="button" data-add="forralt-6">Kosárba</button></div></div>
 '''
     mug = P['piri-mama-bogreje']
