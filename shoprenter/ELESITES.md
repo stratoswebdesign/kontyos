@@ -1,5 +1,16 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
+## ÉLESÍTVE – 2026-12-10 ~15:00: PIRI Mama forraltbor csomag VISSZA, új összetétellel, max. 60 db (aktív téma: „Kontyos 19”, `paris_21`)
+- Kérés (Artúr): a forralt csomag kerüljön vissza: 3 epres, 1 klasszikus (sötétkék), 1 narancsos; limit 60 db.
+- Repó (1364cfa): `FORRALT6` új sorrend, `HIDDEN_PACKS = set()`, `limit=60`, /pirimama leírás „3 epres, 1 klasszikus és 1 narancsos”, `img/csomag/pack-forralt-6.webp` újragenerálva. Ár változatlan (10 950 → 8 760 Ft).
+- Admin #535 (KY-PIRI-5): **Engedélyezett**, főkép `kontyos-piri-mama-forralt-csomag-v2.jpg` (1059×1059, fehér alap, fájlkezelő gyökér), készlet `quantity` = `quantity_2` = 60 (Raktár 1 levon), elfogyás esetén „Jelenleg nem elérhető” (nem rendelhető tovább, mint a BF Mini).
+- 301: a `piri-mama-forraltbor-csomag` → `forralt-bor` szabály törölve; a 949-es (`…-5-palack-535`) vissza → `piri-mama-forraltbor-csomag`. A termékoldal 200.
+- Oldal 76 (/forralt-bor) meta: „…alkoholmentes forró ital és forraltbor-csomag.”
+- Kiadás: „Kontyos 19” (`paris_21`, a `paris_20` másolata, benne a 12-07-es „Értesítést kérek” javítás is), 7 snippet: 6 db élő = 9f1453b bájtra → 1364cfa; `ky-page-csomagok` élőben eltér → célzott beszúrás (forralt szezon csomagblokk + „Forralt csomag” blokk, a régi transzformáció fordítottja). Szerverről visszaolvasva mind egyezik. Mentés: csak valódi egérkattintással a Mentés gombra (JS `.click()` nem ment).
+- Mérés (Cache törlés után): főoldal, /forralt-bor, /pirimama, Csomagajánlatok, 4 PIRI termékoldal, csomag termékoldal: 200 + `paris_21`, a csomag mindenhol megjelenik.
+- Nyitott: élő `llms.txt` (fájlkezelő) – most a repóé is listázza a csomagot, a fájlkezelőben lévő régi is; nem kell hozzányúlni.
+- Következő kiadás alapja: friss másolat a `paris_21`-ből.
+
 ## ÉLESÍTVE – 2026-12-05 ~18:05: PIRI Mama forraltbor csomag (5 palack) rejtve – mindenhonnan (aktív téma: „Kontyos 18”, `paris_20`)
 - Kérés (Artúr): a forralt csomag kerüljön le a weboldal minden részéről, legyen láthatatlan.
 - Repó (4b12b7a): `HIDDEN_PACKS = {'forralt-6'}` a `src/build.py`-ban; ha benne van, kimarad: /forralt-bor „Forraltbor-csomag” blokk, Csomagajánlatok forralt-szezon csomagblokk
