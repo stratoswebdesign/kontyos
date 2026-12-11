@@ -82,11 +82,11 @@ SEASON_PACKS = [
     dict(id='bf-mini', name='Black Friday diszkontcsomag', price=12490, old=17520, free=False, limit=200,
          items=['friss-narancs', 'friss-eper', 'friss-malna', 'friss-meggy'], qty=2, tint='#FBE3D2'),
     dict(id='edes-unnepek', name='Édes Ünnepek Borcsomag', price=19900, old=22340, free=True,
-         items=['edes-eperbor', 'edes-meggybor', 'edes-oszibarackbor', 'edes-bodza-almabor', 'berry-secco', 'piri-mama-forralt-bora'], tint='#FBE3E6', tag='FŐ AJÁNLAT'),  # 12-01: narancsos → klasszikus PIRI (a narancsos elfogy)
+         items=['edes-eperbor', 'edes-meggybor', 'edes-oszibarackbor', 'edes-bodza-almabor', 'berry-secco', 'epres-piri-mama-forralt-bora'], tint='#FBE3E6', tag='FŐ AJÁNLAT'),  # 12-01: narancsos → klasszikus PIRI; 12-11: klasszikus → epres PIRI (Artúr)
     dict(id='premium-advent', name='Prémium adventi borválogatás', price=28900, old=37430, free=True,
          items=['edes-eperbor', 'edes-ribizlibor', 'edes-kajszibor', 'edes-szilvabor', 'klara-edes-malnabor', 'don-cherry', 'don-cherry-gyumolcse', 'meggymag-parna'], tint='#EFE6D2', tag='PRÉMIUM AJÁNDÉK'),
     dict(id='konnyu-karacsony', name='Könnyű Karácsonyi Borcsomag', price=12900, old=15940, free=False,
-         items=['edes-eperbor', 'friss-narancs', 'friss-eper', 'friss-malna', 'friss-meggy', 'piri-mama-forralt-bora'], tint='#FFE8CF', tag='KISEBB KERETBŐL'),
+         items=['edes-eperbor', 'friss-narancs', 'friss-eper', 'friss-malna', 'friss-meggy', 'epres-piri-mama-forralt-bora'], tint='#FFE8CF', tag='KISEBB KERETBŐL'),  # 12-11: klasszikus → epres PIRI (Artúr)
     dict(id='don-kis', name='Don Cherry kis csomag', price=7400, old=7980, free=False,
          items=['don-cherry', 'don-cherry-gyumolcse'], tint='#D9EEF0', tag='KIS CSOMAG'),
     dict(id='don-nagy', name='Don Cherry nagy csomag', price=11600, old=12970, free=False,
