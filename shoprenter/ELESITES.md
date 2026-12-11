@@ -1,5 +1,14 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
+## ÉLESÍTVE – 2026-12-11 ~15:45: Édes Ünnepek és Könnyű karácsonyi csomag – klasszikus PIRI → epres PIRI (aktív téma: „Kontyos 20”, `paris_22`)
+- Kérés (Artúr): mindkét karácsonyi csomagban a klasszikus (sötétkék) PIRI Mama forralt bora helyett az epres legyen. Ár változatlan (mindkét PIRI 2 190 Ft): Édes Ünnepek 22 340 → 19 900 Ft, Könnyű karácsonyi 15 940 → 12 900 Ft.
+- Repó (2dcd524): `SEASON_PACKS` edes-unnepek + konnyu-karacsony tétel; `img/csomag/pack-edes-unnepek.webp`, `pack-konnyu-karacsony.webp` újragenerálva (GitHub Pages-ről töltődnek, a kosárkép is); Shoprenter-főképek: `shoprenter/upload/kontyos-edes-unnepek-v4.jpg`, `kontyos-konnyu-karacsony-v3.jpg`.
+- Admin #522: Ismertető HU+EN „Epres PIRI Mama forralt bora 1 l”, főkép `kontyos-edes-unnepek-v4.jpg` (fájlkezelő gyökér). #531: Rövid ismertető + Ismertető HU+EN („…és az Epres PIRI Mama forralt borából”, lista: „Epres PIRI Mama forralt bora 1 l”), főkép `kontyos-konnyu-karacsony-v3.jpg` (korábban `product/Kontyos2026/kontyos-konnyu-karacsony-v2.jpg`). Mentés: „Ment és szerkeszt”, valódi kattintással; a termékoldalakon (`/edes-unnepek-borcsomag-522`, `/konnyu-karacsonyi-borcsomag-531`) ellenőrizve.
+- Kiadás: „Kontyos 20” (`paris_22`, a `paris_21` másolata): `ky-home`, `ky-page-karacsony`, `ky-page-csomagok` – célzott csere a két csomagkártyában (kép + alt + tartalomsor); a `ky-page-karacsony` bájtra = 2dcd524, a másik kettő élőben eltér a repótól (régi eltérés), ott csak a kártyák változtak. Szerverről visszaolvasva egyezik.
+- Mérés: főoldal, /karacsonyi-ajandek-bor, /kedvezmenyek/csomagajanlatok – 6/6 lekérés `paris_22`, a kártyákban 0 klasszikus, 1-1 epres. Cache-törlés nem kellett.
+- A PIRI-palackok készlete a webshopban helykitöltő (1000, készletcsökkentés nélkül), a csomagoké sincs a palackokhoz kötve → a valós epres készletet a webshop nem mutatja.
+- Következő kiadás alapja: friss másolat a `paris_22`-ből.
+
 ## ÉLESÍTVE – 2026-12-10 ~15:00: PIRI Mama forraltbor csomag VISSZA, új összetétellel, max. 60 db (aktív téma: „Kontyos 19”, `paris_21`)
 - Kérés (Artúr): a forralt csomag kerüljön vissza: 3 epres, 1 klasszikus (sötétkék), 1 narancsos; limit 60 db.
 - Repó (1364cfa): `FORRALT6` új sorrend, `HIDDEN_PACKS = set()`, `limit=60`, /pirimama leírás „3 epres, 1 klasszikus és 1 narancsos”, `img/csomag/pack-forralt-6.webp` újragenerálva. Ár változatlan (10 950 → 8 760 Ft).
