@@ -182,7 +182,7 @@
   "demo": "termek/epres-piri-mama-forralt-bora.html",
   "url": "/piri-mama-epres-forralt-bora-1l",
   "sku": "Forralt_epres",
-  "body_class": "pdp pdp-piri has-buybar"
+  "body_class": "pdp pdp-piri"
  },
  "ky-p-friss-eper": {
   "demo": "termek/friss-eper.html",

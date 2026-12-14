@@ -81,12 +81,12 @@ SEASON_PACKS = [
          items=['edes-eperbor', 'edes-meggybor', 'edes-oszibarackbor', 'edes-szilvabor', 'berry-secco', 'klara-edes-malnabor', 'piri-mama-forralt-bora', 'don-cherry'], tint='#F3EEE5'),
     dict(id='bf-mini', name='Black Friday diszkontcsomag', price=12490, old=17520, free=False, limit=200,
          items=['friss-narancs', 'friss-eper', 'friss-malna', 'friss-meggy'], qty=2, tint='#FBE3D2'),
-    dict(id='edes-unnepek', name='Édes Ünnepek Borcsomag', price=19900, old=22340, free=True,
-         items=['edes-eperbor', 'edes-meggybor', 'edes-oszibarackbor', 'edes-bodza-almabor', 'berry-secco', 'epres-piri-mama-forralt-bora'], tint='#FBE3E6', tag='FŐ AJÁNLAT'),  # 12-01: narancsos → klasszikus PIRI; 12-11: klasszikus → epres PIRI (Artúr)
+    dict(id='edes-unnepek', name='Édes Ünnepek Borcsomag', price=17990, old=20150, free=True,
+         items=['edes-eperbor', 'edes-meggybor', 'edes-oszibarackbor', 'edes-bodza-almabor', 'berry-secco'], tint='#FBE3E6', tag='FŐ AJÁNLAT'),  # 12-01: narancsos → klasszikus PIRI; 12-11: klasszikus → epres PIRI; 12-14: PIRI elfogyott → kivéve, 19 900 → 17 990 Ft (Artúr)
     dict(id='premium-advent', name='Prémium adventi borválogatás', price=28900, old=37430, free=True,
          items=['edes-eperbor', 'edes-ribizlibor', 'edes-kajszibor', 'edes-szilvabor', 'klara-edes-malnabor', 'don-cherry', 'don-cherry-gyumolcse', 'meggymag-parna'], tint='#EFE6D2', tag='PRÉMIUM AJÁNDÉK'),
-    dict(id='konnyu-karacsony', name='Könnyű Karácsonyi Borcsomag', price=12900, old=15940, free=False,
-         items=['edes-eperbor', 'friss-narancs', 'friss-eper', 'friss-malna', 'friss-meggy', 'epres-piri-mama-forralt-bora'], tint='#FFE8CF', tag='KISEBB KERETBŐL'),  # 12-11: klasszikus → epres PIRI (Artúr)
+    dict(id='konnyu-karacsony', name='Könnyű Karácsonyi Borcsomag', price=10990, old=13750, free=False,
+         items=['edes-eperbor', 'friss-narancs', 'friss-eper', 'friss-malna', 'friss-meggy'], tint='#FFE8CF', tag='KISEBB KERETBŐL'),  # 12-11: klasszikus → epres PIRI; 12-14: PIRI elfogyott → kivéve, 12 900 → 10 990 Ft (Artúr)
     dict(id='don-kis', name='Don Cherry kis csomag', price=7400, old=7980, free=False,
          items=['don-cherry', 'don-cherry-gyumolcse'], tint='#D9EEF0', tag='KIS CSOMAG'),
     dict(id='don-nagy', name='Don Cherry nagy csomag', price=11600, old=12970, free=False,
@@ -528,7 +528,7 @@ def xmas_landing(r, phase, htag='h1', uid='x', full=True):
     """Karácsony (Sanyi): karácsonyi hangulat (fenyő), „karácsony/advent” – nem „ünnep”; csomagok, Don Cherry, és ha nem tudott választani: kategóriák."""
     pre = phase == 'elozetes'
     eyebrow = 'ADVENT · DEC. 1-TŐL RENDELHETŐ' if pre else 'ADVENT ÉS KARÁCSONY · DEC. 1–22.'
-    b = (hb(P['epres-piri-mama-forralt-bora'], r, 'clamp(290px,54vh,500px)', 0, '-10deg')
+    b = (hb(P['edes-eperbor'], r, 'clamp(290px,54vh,500px)', 0, '-10deg')  # 12-14: epres PIRI helyett (minden PIRI elfogyott)
          + hb(P['don-cherry'], r, 'clamp(330px,64vh,590px)', 12, '3deg')
          + hb(P['berry-secco'], r, 'clamp(280px,52vh,470px)', 12, '11deg'))  # 12-01: narancsos PIRI helyett (elfogy)
     packs = ''
@@ -620,8 +620,8 @@ def pack_hero(k, r):
     B = {'forralt': [('narancsos-piri-mama-forralt-bora', 'clamp(380px,72vh,640px)', '-6deg'), ('narancsos-piri-mama-forralt-bora', 'clamp(380px,72vh,640px)', '7deg')],
          'ujbor': [(x, 'clamp(300px,58vh,540px)', f'{d}deg') for x, d in zip(UJBOR6, (-8, -3, 2, -2, 3, 8))],
          'bf': [('don-cherry', 'clamp(360px,70vh,640px)', '-6deg'), ('piri-mama-forralt-bora', 'clamp(350px,68vh,615px)', '3deg'), ('berry-secco', 'clamp(295px,57vh,515px)', '8deg')],
-         'karacsony': [('piri-mama-forralt-bora', 'clamp(290px,54vh,500px)', '-10deg'), ('don-cherry', 'clamp(330px,64vh,590px)', '3deg'),
-                       ('berry-secco', 'clamp(290px,54vh,500px)', '6deg'), ('epres-piri-mama-forralt-bora', 'clamp(280px,52vh,470px)', '11deg')]}[k]  # 12-01: Berry Secco a narancsos PIRI helyett
+         'karacsony': [('edes-meggybor', 'clamp(290px,54vh,500px)', '-10deg'), ('don-cherry', 'clamp(330px,64vh,590px)', '3deg'),
+                       ('berry-secco', 'clamp(290px,54vh,500px)', '6deg'), ('edes-eperbor', 'clamp(280px,52vh,470px)', '11deg')]}[k]  # 12-01: Berry Secco a narancsos PIRI helyett; 12-14: a PIRI-k helyett meggybor és eperbor (elfogytak)
     stage = ''.join(hb(P[pid], r, h, 0 if n == 0 else (-26 if k == 'ujbor' else 12), rot) for n, (pid, h, rot) in enumerate(B))
     cls = {'bf': ' lp-bf', 'karacsony': ' lp-xmas', 'ujbor': ' has-fruit'}.get(k, '')
     return f'''<section class="hero pk-hero{cls}" data-season="{k}" style="--hbg:{c['bg']};--hfg:{c['fg']};--hword:{c['hword']};--haccent:{c['acc']};--hctafg:{c['ctafg']}">

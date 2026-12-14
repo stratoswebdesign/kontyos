@@ -9,8 +9,8 @@
 <div class="hw"><div class="in"><span class="pbadge inl new">ÚJ</span><span class="n">Narancsos PIRI Mama forralt bora</span><span class="p">Elfogyott</span></div></div>
 </div></div><div class="hb" style="--h:clamp(360px,68svh,610px);margin-left:64px"><div class="hbi"><span class="hbr" style="transform:rotate(12deg)"><img src="https://stratoswebdesign.github.io/kontyos/img/t/epres-piri-mama-forralt-bora-1l.webp" alt="Epres PIRI Mama forralt bora">
 <a class="hbl" href="/piri-mama-epres-forralt-bora-1l" aria-label="Epres PIRI Mama forralt bora – termékoldal"></a></span>
-<div class="hw"><div class="in"><span class="n">Epres PIRI Mama forralt bora</span><span class="p">2 190 Ft</span><button type="button" data-add="epres-piri-mama-forralt-bora" data-sku="Forralt_epres">Kosárba</button></div></div>
-<button class="hbp" type="button" data-add="epres-piri-mama-forralt-bora" data-sku="Forralt_epres" aria-label="Epres PIRI Mama forralt bora kosárba">+</button></div></div></div>
+<div class="hw"><div class="in"><span class="n">Epres PIRI Mama forralt bora</span><span class="p">Elfogyott</span></div></div>
+</div></div></div>
 <div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200" width="168" height="168"><defs><path id="sc-forralt" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
 <circle cx="100" cy="100" r="98" fill="#1B2A5C"/><text font-family="Montserrat" font-weight="800" font-size="14" fill="#F3C66B"><textPath href="#sc-forralt" textLength="489" lengthAdjust="spacing">CSAK MEGMELEGÍTED ÉS KÉSZ · PIRI MAMA · </textPath></text></svg><b style="color:#F3C66B">100%</b></div>
 <div class="copy"><div class="wrap"><div class="txt"><img class="hscript" src="https://stratoswebdesign.github.io/kontyos/img/deco/tel-fuszereivel.png" alt="A tél fűszereivel" width="689" height="291"><span class="eyebrow">Új · Narancsos PIRI Mama</span><p class="t">Narancsos, fűszeres forralt gyümölcsbor egyliteres palackban – azonnal fogyasztható.</p><a class="k-btn" href="/forralt-bor#piri">PIRI Mama forralt borok →</a></div>
@@ -24,11 +24,11 @@
 <div class="ph" style="--tint:#F8F4EC"><span class="pbadge new">ÚJ</span><img src="https://stratoswebdesign.github.io/kontyos/img/p/piri-mama-narancsos-forralt-bora-1l.webp" alt="Narancsos PIRI Mama forralt bora" loading="lazy" width="500" height="500"></div>
 <div class="tx"><span class="k">PIRI Mama forralt bor</span><span class="n">Narancsos PIRI Mama forralt bora</span>
 <div class="k-row"><span class="pr">Elfogyott</span></div></div></a>
-<div style="position:absolute;right:16px;bottom:14px"></div></div><div class="pcard" data-taste="edes" data-card style="position:relative"><a href="/piri-mama-epres-forralt-bora-1l" style="text-decoration:none;display:flex;flex-direction:column;flex:1" class="in">
+<div style="position:absolute;right:16px;bottom:14px"></div></div><div class="pcard out" data-taste="edes" data-card style="position:relative"><a href="/piri-mama-epres-forralt-bora-1l" style="text-decoration:none;display:flex;flex-direction:column;flex:1" class="in">
 <div class="ph" style="--tint:#F8F4EC"><img src="https://stratoswebdesign.github.io/kontyos/img/p/epres-piri-mama-forralt-bora-1l.webp" alt="Epres PIRI Mama forralt bora" loading="lazy" width="500" height="500"></div>
 <div class="tx"><span class="k">PIRI Mama forralt bor</span><span class="n">Epres PIRI Mama forralt bora</span>
-<div class="k-row"><span class="pr">2 190 Ft</span></div></div></a>
-<div style="position:absolute;right:16px;bottom:14px"><button class="plus" type="button" data-add="epres-piri-mama-forralt-bora" data-sku="Forralt_epres" aria-label="Epres PIRI Mama forralt bora kosárba">+</button></div></div><div class="pcard out" data-taste="edes" data-card style="position:relative"><a href="/piri-mama-forro-itala-0-alc" style="text-decoration:none;display:flex;flex-direction:column;flex:1" class="in">
+<div class="k-row"><span class="pr">Elfogyott</span></div></div></a>
+<div style="position:absolute;right:16px;bottom:14px"></div></div><div class="pcard out" data-taste="edes" data-card style="position:relative"><a href="/piri-mama-forro-itala-0-alc" style="text-decoration:none;display:flex;flex-direction:column;flex:1" class="in">
 <div class="ph" style="--tint:#F8F4EC"><img src="https://stratoswebdesign.github.io/kontyos/img/p/piri-mama-forro-itala-0-alc.webp" alt="PIRI Mama forró itala 0%" loading="lazy" width="500" height="500"></div>
 <div class="tx"><span class="k">PIRI Mama forralt bor</span><span class="n">PIRI Mama forró itala 0%</span>
 <div class="k-row"><span class="pr">Elfogyott</span></div></div></a>
