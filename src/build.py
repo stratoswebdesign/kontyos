@@ -287,8 +287,8 @@ def hb(p, r, h, ml=0, rot='0deg'):
     h = h.replace('vh', 'svh')  # iOS-en a vh a teljes (sáv nélküli) magasság – az svh a ténylegesen látható
     return f'''<div class="hb" style="--h:{h};margin-left:{ml}px"><div class="hbi"><span class="hbr" style="transform:rotate({rot})"><img src="{r}{p['tight']}" alt="{e(p['name'])}">
 <a class="hbl" href="{r}{url(p)}" aria-label="{e(p['name'])} – termékoldal"></a></span>
-<div class="hw"><div class="in">{badge(p['id']).replace('pbadge', 'pbadge inl')}<span class="n">{e(p['name'])}</span><span class="p">{ft(p['price'])}</span><button type="button" data-add="{p['id']}">Kosárba</button></div></div>
-<button class="hbp" type="button" data-add="{p['id']}" aria-label="{e(p['name'])} kosárba">+</button></div></div>'''
+<div class="hw"><div class="in">{badge(p['id']).replace('pbadge', 'pbadge inl')}<span class="n">{e(p['name'])}</span><span class="p">{ft(p['price']) if p['avail'] else 'Elfogyott'}</span>{f'<button type="button" data-add="{p["id"]}">Kosárba</button>' if p['avail'] else ''}</div></div>
+{f'<button class="hbp" type="button" data-add="{p["id"]}" aria-label="{e(p["name"])} kosárba">+</button>' if p['avail'] else ''}</div></div>'''  # 12-14: elfogyott palacknál nincs kosárgomb
 
 
 STAMP = '''<div class="stamp" aria-hidden="true"><svg viewBox="0 0 200 200" width="168" height="168"><defs><path id="sc-{uid}" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
