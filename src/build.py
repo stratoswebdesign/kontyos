@@ -74,7 +74,7 @@ UJBOR6 = ['edes-eperbor', 'edes-oszibarackbor', 'edes-bodza-almabor', 'szaraz-me
 FORRALT6 = ['epres-piri-mama-forralt-bora'] * 3 + ['piri-mama-forralt-bora', 'narancsos-piri-mama-forralt-bora']  # 12-10: új összetétel – 3 epres, 1 klasszikus (sötétkék), 1 narancsos
 # Rejtett csomagok (Artúr, 2026-12-05): a webshop minden felületéről kikerülnek, a termék az adminban Letiltott.
 # Visszakapcsolás: törlés ebből a halmazból + a termék engedélyezése + kiadás (ky-page-forralt, ky-page-csomagok, ky-page-pirimama, 4 PIRI termékoldal).
-HIDDEN_PACKS = set()  # 12-10: a forralt csomag visszakerült (új összetétel, max. 60 db)
+HIDDEN_PACKS = {'forralt-6'}  # 12-14: a forralt csomag elfogyott (klasszikus és narancsos PIRI kifogyott), levéve
 SEASON_PACKS = [
     dict(id='ujbor-valogatas', name='Újbor-válogatás – 6 palack', price=18900, old=22340, free=True, items=UJBOR6, tint='#F6E1E4'),
     dict(id='bf-premium', name='Black Friday Prémium', price=24900, old=35320, free=True, limit=40,

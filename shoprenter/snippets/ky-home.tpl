@@ -135,11 +135,11 @@
 <div class="ph" style="--tint:#F8F4EC"><img src="https://stratoswebdesign.github.io/kontyos/img/p/malna-edes-gyumolcsbor-075-l.webp" alt="Málna édes gyümölcsbor" loading="lazy" width="500" height="500"></div>
 <div class="tx"><span class="k">FRISS gyümölcsbor</span><span class="n">Málna édes gyümölcsbor</span>
 <div class="k-row"><span class="pr">2 190 Ft</span></div></div></a>
-<div style="position:absolute;right:16px;bottom:14px"><button class="plus" type="button" data-add="friss-malna" data-sku="konty251X" aria-label="Málna édes gyümölcsbor kosárba">+</button></div></div><div class="pcard" data-taste="edes" data-card style="position:relative"><a href="/piri-mama-forralt-bora-1l" style="text-decoration:none;display:flex;flex-direction:column;flex:1" class="in">
+<div style="position:absolute;right:16px;bottom:14px"><button class="plus" type="button" data-add="friss-malna" data-sku="konty251X" aria-label="Málna édes gyümölcsbor kosárba">+</button></div></div><div class="pcard out" data-taste="edes" data-card style="position:relative"><a href="/piri-mama-forralt-bora-1l" style="text-decoration:none;display:flex;flex-direction:column;flex:1" class="in">
 <div class="ph" style="--tint:#F8F4EC"><img src="https://stratoswebdesign.github.io/kontyos/img/p/piri-mama-forralt-bora-1l.webp" alt="PIRI Mama forralt bora" loading="lazy" width="500" height="500"></div>
 <div class="tx"><span class="k">PIRI Mama forralt bor</span><span class="n">PIRI Mama forralt bora</span>
-<div class="k-row"><span class="pr">2 190 Ft</span></div></div></a>
-<div style="position:absolute;right:16px;bottom:14px"><button class="plus" type="button" data-add="piri-mama-forralt-bora" data-sku="Forralt04X" aria-label="PIRI Mama forralt bora kosárba">+</button></div></div><div class="pcard" data-taste="edes" data-card style="position:relative"><a href="/don-cherry-edes-meggyvermut-075-l" style="text-decoration:none;display:flex;flex-direction:column;flex:1" class="in">
+<div class="k-row"><span class="pr">Elfogyott</span></div></div></a>
+<div style="position:absolute;right:16px;bottom:14px"></div></div><div class="pcard" data-taste="edes" data-card style="position:relative"><a href="/don-cherry-edes-meggyvermut-075-l" style="text-decoration:none;display:flex;flex-direction:column;flex:1" class="in">
 <div class="ph" style="--tint:#F8F4EC"><img src="https://stratoswebdesign.github.io/kontyos/img/p/don-cherry-edes-meggyvermut-075-l.webp" alt="Don Cherry édes meggyvermut" loading="lazy" width="500" height="500"></div>
 <div class="tx"><span class="k">Don Cherry</span><span class="n">Don Cherry édes meggyvermut</span>
 <div class="k-row"><span class="pr">4 990 Ft</span></div></div></a>

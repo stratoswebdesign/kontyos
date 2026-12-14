@@ -344,7 +344,7 @@
   "demo": "termek/narancsos-piri-mama-forralt-bora.html",
   "url": "/piri-mama-narancsos-forralt-bora-1l",
   "sku": "Forralt05",
-  "body_class": "pdp pdp-piri has-buybar"
+  "body_class": "pdp pdp-piri"
  },
  "ky-p-piri-mama-bogreje": {
   "demo": "termek/piri-mama-bogreje.html",
@@ -356,7 +356,7 @@
   "demo": "termek/piri-mama-forralt-bora.html",
   "url": "/piri-mama-forralt-bora-1l",
   "sku": "Forralt04X",
-  "body_class": "pdp pdp-piri has-buybar"
+  "body_class": "pdp pdp-piri"
  },
  "ky-p-piri-mama-forro-itala-0": {
   "demo": "termek/piri-mama-forro-itala-0.html",

@@ -1637,7 +1637,7 @@
     "price": 2190,
     "old": null,
     "tier": null,
-    "avail": true,
+    "avail": false,
     "short": "Valódi fűszerekkel ízesített kész forralt gyümölcsbor, a tél fűszerei mellett a meggy és a szilva dominál, ahogy Piri mama készíti.",
     "long": [
       "PIRI MAMA FORRALT BORA 1 l - valódi fahéj és szegfűszeg hozzáadásával.",
@@ -1805,7 +1805,7 @@
     "price": 2190,
     "old": null,
     "tier": null,
-    "avail": true,
+    "avail": false,
     "short": "Valódi fűszerekkel ízesített kész forralt gyümölcsbor, a tél fűszerei mellett a narancsos a szegfőszeg dominál, ahogy Piri mama készíti.",
     "long": [
       "PIRI MAMA NARANCSOS FORRALT BORA 1 l - valódi fahéj és szegfűszeg hozzáadásával.",
