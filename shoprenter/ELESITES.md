@@ -1,5 +1,17 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
+## ÉLESÍTVE – 2026-12-14 ~10:30: PIRI forralt csomag LE (klasszikus és narancsos PIRI elfogyott), csak az epres rendelhető (aktív téma: „Kontyos 21”, `paris_23`)
+- Kérés (Artúr): az epres kivételével minden PIRI-palack elfogyott → a csomag le mindenhonnan (webshop, e-mailek, hirdetések), egyenként is csak az epres legyen rendelhető.
+- Repó (b3f74c6, 25cf722): `catalog.json` – klasszikus és narancsos `avail: false`; `HIDDEN_PACKS = {'forralt-6'}`; `hb()` (hero-palack hotspot) elfogyott palacknál „Elfogyott”, kosárgomb nélkül. Patchek: `shoprenter/upload/patch-2026-12-14.json`, `patch-2026-12-14b.json`.
+- Admin: #535 (KY-PIRI-5) **Letiltott**, nem rendelhető, készlet 0, „Jelenleg nem elérhető” (39 db fogyott a 60-ból). #445 klasszikus és #493 narancsos: látható marad, `available` = Nem, „Jelenleg nem elérhető” → nincs natív kosárgomb. #486 epres változatlan.
+- 301: 949 (`piri-mama-forraltbor-csomag-5-palack-535`) → `forralt-bor`; új: `piri-mama-forraltbor-csomag` → `forralt-bor` (az elküldött E07 linkjei is ide futnak).
+- Oldal 76 (/forralt-bor) meta HU+EN: csomag említése nélkül.
+- SalesAutopilot: E08 (1041753) „Otthonra – PIRI Mama palackban” csomagblokk kivéve, visszaolvasva 0 találat; E07 már ki volt küldve (dec. 6.); E09, E10, vásáros levelek tiszták.
+- Kiadás: „Kontyos 21” (`paris_23`, a `paris_22` másolata), 12 snippet (ky-home, ky-page-csomagok/-forralt/-pirimama, 8× ky-p-…). Szerverről visszaolvasva: forralt-6 = 0, KY-PIRI-5 = 0, klasszikus/narancsos data-add = 0. A `ky-page-csomagok` és a `ky-home` élőben eltér a repótól → célzott csere. Szerkesztő: fájlonként oldal-újratöltés kell, különben a Mentés nem ment.
+- Mérés (cache-törlés nélkül): főoldal, /forralt-bor, /pirimama, Csomagajánlatok, /karacsonyi-ajandek-bor: `paris_23`, csomag 0, klasszikus/narancsos kosárgomb 0, epres van.
+- Meta: a két forralt csomagos hirdetés (Split 120253816474860717, HERO 120253816607650717) leállítása a Chrome Facebook-profilján múlik (fiókhozzáférés).
+- Következő kiadás alapja: friss másolat a `paris_23`-ból.
+
 ## ÉLESÍTVE – 2026-12-11 ~15:45: Édes Ünnepek és Könnyű karácsonyi csomag – klasszikus PIRI → epres PIRI (aktív téma: „Kontyos 20”, `paris_22`)
 - Kérés (Artúr): mindkét karácsonyi csomagban a klasszikus (sötétkék) PIRI Mama forralt bora helyett az epres legyen. Ár változatlan (mindkét PIRI 2 190 Ft): Édes Ünnepek 22 340 → 19 900 Ft, Könnyű karácsonyi 15 940 → 12 900 Ft.
 - Repó (2dcd524): `SEASON_PACKS` edes-unnepek + konnyu-karacsony tétel; `img/csomag/pack-edes-unnepek.webp`, `pack-konnyu-karacsony.webp` újragenerálva (GitHub Pages-ről töltődnek, a kosárkép is); Shoprenter-főképek: `shoprenter/upload/kontyos-edes-unnepek-v4.jpg`, `kontyos-konnyu-karacsony-v3.jpg`.
