@@ -1,5 +1,13 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
+## ÉLESÍTVE – 2026-12-14 ~22:50: Black Friday csomagok végleg nem rendelhetők (admin + 301, sablon nem változott)
+- Ok: a BF Mini (#497, KY-BF-DISZKONT) és a BF Prémium (#500, KY-BF-PREMIUM) a kampány után is **Engedélyezett** volt, `available` = Igen, készlettel (Raktár 1: 67 / 52), és a /black-friday oldal (információs oldal 72) élt, működő „Kosárba teszem” gombokkal. Így jöttek a kampány utáni BF-rendelések (pl. #117852 dec. 13. 16:19, #117864 dec. 13. 20:40 – Mini).
+- Admin: #497 és #500 → **Letiltott**, `available` = Nem (készletszám nem módosítva). Termékoldaluk: „A termék nem található!”; kosárba POST (`product_id` 497/500) nem kerül a kosárba (ellenőrizve). Feedekből/sitemapből kiesnek.
+- Információs oldal 72 (/black-friday) → **Letiltott** (a kötelező cím mező üres volt, „Black Friday” lett).
+- 301 (új): `black-friday`, `black-friday-mini`, `black-friday-premium-500` → `kedvezmenyek/csomagajanlatok`. A régi `black-friday-diszkont`, `black-friday-premium`, `black-friday-diszkontcsomag-497` láncban szintén ide visz. UTM-es hírlevél-linkek is (ellenőrizve).
+- A főoldal és a Csomagajánlatok BF-blokkja dátum szerint rejtett (nem látszik); a sablonokban maradt, de a letiltott termék miatt nem rendelhető.
+- Visszakapcsolás (2027-es BF): #497/#500 Engedélyezett + available Igen, oldal 72 Engedélyezett, a három új 301 törlése.
+
 ## ÉLESÍTVE – 2026-12-14 ~19:30: MINDEN PIRI forralt elfogyott (az epres is) + karácsonyi csomagok PIRI nélkül (aktív téma: „Kontyos 22”, `paris_24`)
 - Kérés (Artúr): minden forralt és a forralt csomag „Elfogyott”; a két karácsonyi csomagból a forralt ki mindenhonnan (web, e-mail, hirdetés). Döntés (kártya): arányos ár – Édes Ünnepek 17 990 Ft (lista 20 150), Könnyű karácsonyi 10 990 Ft (lista 13 750), 5 palack.
 - Admin: új készletállapot „Elfogyott” (stock_status_id 15, EN „Sold out”). #486 epres, #445 klasszikus, #493 narancsos: látható, `available` = Nem, raktárak 0, minden készletállapot 15 → a termékoldalon „Elfogyott”, natív kosárgomb nincs. #535 csomag: Letiltott marad, állapot 15.
