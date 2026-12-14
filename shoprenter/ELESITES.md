@@ -1,5 +1,15 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
+## ÉLESÍTVE – 2026-12-14 ~19:30: MINDEN PIRI forralt elfogyott (az epres is) + karácsonyi csomagok PIRI nélkül (aktív téma: „Kontyos 22”, `paris_24`)
+- Kérés (Artúr): minden forralt és a forralt csomag „Elfogyott”; a két karácsonyi csomagból a forralt ki mindenhonnan (web, e-mail, hirdetés). Döntés (kártya): arányos ár – Édes Ünnepek 17 990 Ft (lista 20 150), Könnyű karácsonyi 10 990 Ft (lista 13 750), 5 palack.
+- Admin: új készletállapot „Elfogyott” (stock_status_id 15, EN „Sold out”). #486 epres, #445 klasszikus, #493 narancsos: látható, `available` = Nem, raktárak 0, minden készletállapot 15 → a termékoldalon „Elfogyott”, natív kosárgomb nincs. #535 csomag: Letiltott marad, állapot 15.
+- #522 Édes Ünnepek: bruttó 20 150, akciós 17 990; leírás HU+EN „5 palackos…”, PIRI-sor ki; főkép `kontyos-edes-unnepek-v5.jpg`. #531 Könnyű karácsonyi: 13 750 / 10 990; rövid leírás és leírás PIRI nélkül; főkép `kontyos-konnyu-karacsony-v4.jpg`. Termékoldalon ellenőrizve (Shoprenter a kedvezményt −10%-nak kerekíti, a snippet −11%-nak).
+- Repó (f46129c, b75033a): `SEASON_PACKS` két csomag, epres `avail: false`, karácsonyi herókban a PIRI-k helyett Édes eperbor / meggybor. Patch: `shoprenter/upload/patch-2026-12-14c.json` (7 snippet).
+- Kiadás: „Kontyos 22” (`paris_24`, a `paris_23` másolata): ky-home, ky-page-csomagok, ky-page-karacsony, ky-page-forralt, ky-page-pirimama, ky-p-epres-…, ky-p-narancsos-…; visszaolvasva: a karacsony/forralt/pirimama/ky-p fájlok bájtra = repó; home és csomagok célzott csere. Élőben 8 oldal: `paris_24`, PIRI kosárgomb 0, 17 990 / 10 990 megjelenik, régi ár 0.
+- E-mail E09 (1041754, dec. 18.): árak, −20%, csomaglisták PIRI nélkül; képek: `em26-x-ph-edes-unnepek-5.jpg`, `em26-x-ph-konnyu-5.jpg` (repó `img/email`), hero `em26-x-hero-e09-v2.jpg` (narancsos PIRI helyett Berry Secco, böngészős vásznon szerkesztve) – mind a fájlkezelő gyökerében. E10 és a vásáros levelek nem érintettek.
+- Hirdetések: Google-ön csak a Shopping fut (a feed a készletállapotot viszi, a PIRI-termékek kiesnek); Meta: a fiók a Chrome-ban nem elérhető (profilváltás kell) → forralt hirdetések leállítása és a karácsonyi csomagkreatívok ellenőrzése függőben.
+- Következő kiadás alapja: friss másolat a `paris_24`-ből.
+
 ## ÉLESÍTVE – 2026-12-14 ~10:30: PIRI forralt csomag LE (klasszikus és narancsos PIRI elfogyott), csak az epres rendelhető (aktív téma: „Kontyos 21”, `paris_23`)
 - Kérés (Artúr): az epres kivételével minden PIRI-palack elfogyott → a csomag le mindenhonnan (webshop, e-mailek, hirdetések), egyenként is csak az epres legyen rendelhető.
 - Repó (b3f74c6, 25cf722): `catalog.json` – klasszikus és narancsos `avail: false`; `HIDDEN_PACKS = {'forralt-6'}`; `hb()` (hero-palack hotspot) elfogyott palacknál „Elfogyott”, kosárgomb nélkül. Patchek: `shoprenter/upload/patch-2026-12-14.json`, `patch-2026-12-14b.json`.
