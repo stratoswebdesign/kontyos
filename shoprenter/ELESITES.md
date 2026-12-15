@@ -1,5 +1,19 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
+## ÉLESÍTVE – 2026-12-15 ~15:40: karácsonyi csomagok – DRS 5 palack, mini-kosár ár, ingyenes szállítás a kosárban (aktív téma: „Kontyos 23”, `paris_25`)
+- Kérés (Artúr): a PIRI nélküli 5 palackos csomagokon a betétdíj is 5 palack legyen; a talált hibák (mini-kosár régi ár, „ingyenes szállítás” ellentmondás) javítása.
+- Admin #522 és #531: Termék kiegészítők „Betétdíj – 6 db” (DRS02, addon 6) → „Betétdíj – 5 db” (DRS 06, addon 17). Kosár: 17 990 + 250 = 18 240 Ft, 10 990 + 250 = 11 240 Ft.
+- Az „Ingyenesen szállítható” (`free_shipping`) a Shoprenterben be van kapcsolva: #522, #536, #539 (a katalógus `free: true` ezekkel egyezik) → a landing/E09 felirata helyes volt, a saját kosár-szkript nem nézte.
+- Globális JS: `ky-live-1215c.js` (fájlkezelő gyökér) = `ky-live-bw1129m.js` +
+  (1) `edes-unnepek` 17990 / drs 250 / „5 tétel”, `konnyu-karacsony` 10990 / drs 250 / „5 tétel”;
+  (2) Shoprenter-kosár: `free = base >= LIMIT || sorok között free csomag`; a sorokat név szerint is a katalógushoz köti (`byName`), mert a csomagok Shoprenter-URL-je (`/edes-unnepek-borcsomag-522`) nem a katalógus `url`-je;
+  (3) mini-kosár: `free: base >= LIMIT || !!p.free`.
+  Köztes fájl: `ky-live-1215b.js` (1+3 és a byName nélküli 2), árva: `ky-live-bw1215.js` (első lekérés 404-et cache-elt – feltöltés előtt sose kérd le).
+- Kiadás: „Kontyos 23” (`paris_25`, a `paris_24` másolata), csak `common/footer_scripts.tpl`: `ky-live-bw1129m.js` → `ky-live-1215b.js`, aktiválás után (élő témában) → `ky-live-1215c.js`. Visszaolvasva.
+- Mérés: /karacsonyi-ajandek-bor `ky-live-1215c.js`; mini-kosár Édes Ünnepek „17 990 Ft · Ingyenes a szállítás!”, Könnyű „10 990 Ft · még 13 760 Ft”; kosár Édes Ünnepek: „Ingyenes a szállítás”, DRS 250, 18 240 Ft. Tesztkosár kiürítve.
+- E09 (1041754): betétdíjat nem említ, árak helyesek – nem változott.
+- Következő kiadás alapja: friss másolat a `paris_25`-ből; a globális JS alapja a `ky-live-1215c.js`.
+
 ## ÉLESÍTVE – 2026-12-14 ~22:50: Black Friday csomagok végleg nem rendelhetők (admin + 301, sablon nem változott)
 - Ok: a BF Mini (#497, KY-BF-DISZKONT) és a BF Prémium (#500, KY-BF-PREMIUM) a kampány után is **Engedélyezett** volt, `available` = Igen, készlettel (Raktár 1: 67 / 52), és a /black-friday oldal (információs oldal 72) élt, működő „Kosárba teszem” gombokkal. Így jöttek a kampány utáni BF-rendelések (pl. #117852 dec. 13. 16:19, #117864 dec. 13. 20:40 – Mini).
 - Admin: #497 és #500 → **Letiltott**, `available` = Nem (készletszám nem módosítva). Termékoldaluk: „A termék nem található!”; kosárba POST (`product_id` 497/500) nem kerül a kosárba (ellenőrizve). Feedekből/sitemapből kiesnek.
