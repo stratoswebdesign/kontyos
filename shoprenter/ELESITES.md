@@ -1,5 +1,19 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
+## ÉLESÍTVE – 2026-12-17 ~16:35: főoldali Lighthouse-javítások, látható változás nélkül (aktív téma: „Kontyos 25”, `paris_27`)
+- Kérés (Artúr): a mobil Lighthouse-riport minden pontja javuljon, de a dizájn ne változzon.
+- Mérés (PageSpeed, mobil): előtte 29–61 / 87 / 96 / 100 (CLS 1,08, LCP 5,3 s, TBT 760 ms) → utána 71 / 97 / 100 / 100 (CLS 0,06, LCP 3,9 s, TBT 420 ms). Asztali: 74 / 97 / 100 / 100.
+- `ky-home.tpl` (`src/` helyett `/home/user/work/mkhome.py`-jal generálva, ld. ág `perf-fooldal-2026-12-17`): webp méretváltozatok `img/r/**` (120–2000 px) `srcset`/`sizes`-szal, mért megjelenítési méretek alapján; a rejtett szezonhősök képei `loading="lazy"`; a karácsonyi hős Don Cherry képe `fetchpriority="high"`; korai szezon-szkript + CSS a snippet elején (`html[data-ky-season]`), így a nem aktív szezonhős már az első festéskor rejtett (ez okozta a CLS 1,0-t); hős `margin-top` inline szkript; `.t-fhead h3` `aria-level="2"`.
+- `ky-header.tpl`, `ky-footer.tpl`: logók jsDelivr-ről; lábléc `h4` `aria-level="3"`.
+- `common/pagehead.tpl`: viewport csak a főoldalon `width=device-width, initial-scale=1` (`requestUri|split('?')|first == '/'`; máshol marad a régi, iOS-input-zoom miatt); preconnect cdn.jsdelivr.net + PrataHU font preload; Quicksand és fancybox CSS `media="print" onload` (+ noscript); slick `defer`; `kontyos.css` → jsDelivr `@be87226` (cdn-assets ág).
+- `common/footer_scripts.tpl`: globális JS `ky-live-1215c.js` → jsDelivr `@be87226/shoprenter/assets/ky-live-1217.min.js` (forced reflow csökkentve: `fit()` csak változáskor ír, `fitWords()` egy mérési körben; minifikálva); `setMainPadding` null-védelem.
+- `sections/header.tpl`: üres `<span id="js-hamburger-icon" hidden>` a `mobile_menu2` előtt (a modul szkriptje addEventListener-hibát dobott).
+- `common/footer.tpl`: Széchenyi-link `aria-label`.
+- **jsDelivr:** a teljes repó (>50 MB) GH-csomagként 403-at ad, ezért a CDN-fájlok a kis, árva `cdn-assets` ágon vannak (C1 `24fee5b` képek+font, C2 `be87226` + css/js). **Ezt az ágat törölni/átírni tilos.** A `src/build.py` és a `shoprenter.py` még github.io URL-eket generál: újrageneráláskor át kell állítani.
+- Ellenőrzés: régi/új DOM-összevetés 412 és 1440 px-en (870 elem, csak 1 px alatti eltérés), konzolhiba 0, axe: heading-order, meta-viewport, link-name (Széchenyi) megszűnt; maradt: color-contrast (Artúr döntése kell), admin-only szerkesztőlink.
+- Visszaállás: „Kontyos 24” (`paris_26`) aktiválása.
+- Következő kiadás alapja: friss másolat a `paris_27`-ből.
+
 ## ÉLESÍTVE – 2026-12-17 ~14:45: Black Friday blokkok ki a sablonokból (aktív téma: „Kontyos 24”, `paris_26`)
 - Kérés (Artúr): a BF-blokk ne legyen az oldalon sehol. Ok: a főoldal (`ky-home`) és a Csomagajánlatok (`ky-page-csomagok`) BF-blokkja (`data-season="bf"`) a HTML-ben maradt, csak a `kontyos.js` dátumos szezonváltója rejtette el (`hidden`) – szövegkinyerők, JS nélküli látogatók és keresők látták.
 - Kiadás: „Kontyos 24” (`paris_26`, a `paris_25` másolata): `ky-home` 1 blokk (BF hero + `#bf-csomagok-home`), `ky-page-csomagok` 2 blokk (BF hero, `#pk-bf`) kivágva; a `bf karacsony` közös blokkok (koktélcsomagok, forralt) maradtak. Szerverről visszaolvasva: 0 találat. Második fájl mentése most is csak oldal-újratöltés után ment.
