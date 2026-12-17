@@ -1,6 +1,6 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
-## ÉLESÍTVE – 2026-12-17 ~16:35: főoldali Lighthouse-javítások, látható változás nélkül (aktív téma: „Kontyos 25”, `paris_27`)
+## ÉLESÍTVE – 2026-12-17 ~15:38: főoldali Lighthouse-javítások, látható változás nélkül (aktív téma: „Kontyos 25”, `paris_27`)
 - Kérés (Artúr): a mobil Lighthouse-riport minden pontja javuljon, de a dizájn ne változzon.
 - Mérés (PageSpeed, mobil): előtte 29–61 / 87 / 96 / 100 (CLS 1,08, LCP 5,3 s, TBT 760 ms) → utána 71 / 97 / 100 / 100 (CLS 0,06, LCP 3,9 s, TBT 420 ms). Asztali: 74 / 97 / 100 / 100.
 - `ky-home.tpl` (`src/` helyett `/home/user/work/mkhome.py`-jal generálva, ld. ág `perf-fooldal-2026-12-17`): webp méretváltozatok `img/r/**` (120–2000 px) `srcset`/`sizes`-szal, mért megjelenítési méretek alapján; a rejtett szezonhősök képei `loading="lazy"`; a karácsonyi hős Don Cherry képe `fetchpriority="high"`; korai szezon-szkript + CSS a snippet elején (`html[data-ky-season]`), így a nem aktív szezonhős már az első festéskor rejtett (ez okozta a CLS 1,0-t); hős `margin-top` inline szkript; `.t-fhead h3` `aria-level="2"`.
