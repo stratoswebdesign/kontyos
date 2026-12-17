@@ -1,5 +1,12 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
+## ÉLESÍTVE – 2026-12-17 ~14:45: Black Friday blokkok ki a sablonokból (aktív téma: „Kontyos 24”, `paris_26`)
+- Kérés (Artúr): a BF-blokk ne legyen az oldalon sehol. Ok: a főoldal (`ky-home`) és a Csomagajánlatok (`ky-page-csomagok`) BF-blokkja (`data-season="bf"`) a HTML-ben maradt, csak a `kontyos.js` dátumos szezonváltója rejtette el (`hidden`) – szövegkinyerők, JS nélküli látogatók és keresők látták.
+- Kiadás: „Kontyos 24” (`paris_26`, a `paris_25` másolata): `ky-home` 1 blokk (BF hero + `#bf-csomagok-home`), `ky-page-csomagok` 2 blokk (BF hero, `#pk-bf`) kivágva; a `bf karacsony` közös blokkok (koktélcsomagok, forralt) maradtak. Szerverről visszaolvasva: 0 találat. Második fájl mentése most is csak oldal-újratöltés után ment.
+- Mérés: sitemap 97 oldala + /black-friday 301 célja: mind `paris_26`, „black friday” / `data-season="bf"` / `KY-BF` = 0.
+- Repó: a két snippet és a demó `index.html`, `csomagok.html` ugyanígy vágva. A `src/build.py` még generálja a BF-blokkot: újrageneráláskor ki kell venni.
+- Következő kiadás alapja: friss másolat a `paris_26`-ból.
+
 ## ÉLESÍTVE – 2026-12-15 ~15:40: karácsonyi csomagok – DRS 5 palack, mini-kosár ár, ingyenes szállítás a kosárban (aktív téma: „Kontyos 23”, `paris_25`)
 - Kérés (Artúr): a PIRI nélküli 5 palackos csomagokon a betétdíj is 5 palack legyen; a talált hibák (mini-kosár régi ár, „ingyenes szállítás” ellentmondás) javítása.
 - Admin #522 és #531: Termék kiegészítők „Betétdíj – 6 db” (DRS02, addon 6) → „Betétdíj – 5 db” (DRS 06, addon 17). Kosár: 17 990 + 250 = 18 240 Ft, 10 990 + 250 = 11 240 Ft.
