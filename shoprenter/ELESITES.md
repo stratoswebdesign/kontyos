@@ -1,5 +1,12 @@
 # Élesítési forgatókönyv – kontyos.hu (Shoprenter, Párizs téma)
 
+## ÉLESÍTVE – 2026-12-21 ~15:20: év végi üzenet a fejléc fölötti sárga sávban, minden oldalon (aktív téma: „Kontyos 26”, `paris_28`)
+- Kérés (Artúr): az idén már nem adnak fel csomagot; a „KARÁCSONYI AJÁNDÉKCSOMAGOK DEC. 1–22.” sáv helyett év végi köszönet + januári kiszállítás, minden oldalon.
+- Kiadás: „Kontyos 26” (`paris_28`, a `paris_27` másolata). `ky-header` (minden oldal): a `.ky .ky-pre-wrap .ky-evvege` sáv a `.ky-head` elé, szöveg: „KÖSZÖNJÜK NEKTEK EZT AZ ÉVET! · A RENDELÉSEKET JANUÁRBAN KISZÁLLÍTJUK.”; mobilon (≤700 px) két sor, pötty nélkül (inline `<style>`). `ky-home` és `ky-page-karacsony`: a régi `.ky-pre` sáv kivéve (különben kettő lenne). A globális JS nem változott.
+- Mérés: 12 oldal + kosár, keresés, 404: mind `paris_28`, pontosan 1 `.xbar`, régi szöveg 0. Asztali és 390 px-es nézet rendben.
+- Visszaállítás januárban: a `ky-header` első sora törlendő (vagy új szöveg); a `src/build.py` `XMAS_BAR`-ja és a `shoprenter.py` pre-sávja ettől függetlenül még a régi karácsonyi sávot generálná.
+- Következő kiadás alapja: friss másolat a `paris_28`-ból.
+
 ## ÉLESÍTVE – 2026-12-17 ~14:45: Black Friday blokkok ki a sablonokból (aktív téma: „Kontyos 24”, `paris_26`)
 - Kérés (Artúr): a BF-blokk ne legyen az oldalon sehol. Ok: a főoldal (`ky-home`) és a Csomagajánlatok (`ky-page-csomagok`) BF-blokkja (`data-season="bf"`) a HTML-ben maradt, csak a `kontyos.js` dátumos szezonváltója rejtette el (`hidden`) – szövegkinyerők, JS nélküli látogatók és keresők látták.
 - Kiadás: „Kontyos 24” (`paris_26`, a `paris_25` másolata): `ky-home` 1 blokk (BF hero + `#bf-csomagok-home`), `ky-page-csomagok` 2 blokk (BF hero, `#pk-bf`) kivágva; a `bf karacsony` közös blokkok (koktélcsomagok, forralt) maradtak. Szerverről visszaolvasva: 0 találat. Második fájl mentése most is csak oldal-újratöltés után ment.
