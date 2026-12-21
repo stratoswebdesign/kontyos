@@ -2,7 +2,7 @@
 
 ## ÉLESÍTVE – 2026-12-21 ~15:20: év végi üzenet a fejléc fölötti sárga sávban, minden oldalon (aktív téma: „Kontyos 26”, `paris_28`)
 - Kérés (Artúr): az idén már nem adnak fel csomagot; a „KARÁCSONYI AJÁNDÉKCSOMAGOK DEC. 1–22.” sáv helyett év végi köszönet + januári kiszállítás, minden oldalon.
-- Kiadás: „Kontyos 26” (`paris_28`, a `paris_27` másolata). `ky-header` (minden oldal): a `.ky .ky-pre-wrap .ky-evvege` sáv a `.ky-head` elé, szöveg: „KÖSZÖNJÜK NEKTEK EZT AZ ÉVET! · A RENDELÉSEKET JANUÁRBAN KISZÁLLÍTJUK.”; mobilon (≤700 px) két sor, pötty nélkül (inline `<style>`). `ky-home` és `ky-page-karacsony`: a régi `.ky-pre` sáv kivéve (különben kettő lenne). A globális JS nem változott.
+- Kiadás: „Kontyos 26” (`paris_28`, a `paris_27` másolata). `ky-header` (minden oldal): a `.ky .ky-pre-wrap .ky-evvege` sáv a `.ky-head` elé, szöveg: „KÖSZÖNJÜK NEKTEK EZT AZ ÉVET! · A DECEMBER 22. UTÁN LEADOTT RENDELÉSEKET JANUÁRBAN KISZÁLLÍTJUK.” (18:00-kor pontosítva, Artúr); mobilon (≤700 px) a második mondat új sorban, pötty nélkül (inline `<style>`). `ky-home` és `ky-page-karacsony`: a régi `.ky-pre` sáv kivéve (különben kettő lenne). A globális JS nem változott.
 - Mérés: 12 oldal + kosár, keresés, 404: mind `paris_28`, pontosan 1 `.xbar`, régi szöveg 0. Asztali és 390 px-es nézet rendben.
 - Visszaállítás januárban: a `ky-header` első sora törlendő (vagy új szöveg); a `src/build.py` `XMAS_BAR`-ja és a `shoprenter.py` pre-sávja ettől függetlenül még a régi karácsonyi sávot generálná.
 - Következő kiadás alapja: friss másolat a `paris_28`-ból.
