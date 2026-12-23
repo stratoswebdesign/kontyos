@@ -12,7 +12,7 @@
 <a class="hbl" href="/berry-secco-075-l" aria-label="Berry Secco Erdei gyümölcs – termékoldal"></a></span>
 <div class="hw"><div class="in"><span class="n">Berry Secco Erdei gyümölcs</span><span class="p">2 190 Ft</span><button type="button" data-add="berry-secco" data-sku="berry01">Kosárba</button></div></div>
 <button class="hbp" type="button" data-add="berry-secco" data-sku="berry01" aria-label="Berry Secco Erdei gyümölcs kosárba">+</button></div></div></div>
-<div class="copy"><div class="wrap"><div class="txt" style="text-shadow:0 2px 18px rgba(10,30,20,.7)"><span class="eyebrow">ADVENT ÉS KARÁCSONY · DEC. 1–22.</span>
+<div class="copy"><div class="wrap"><div class="txt" style="text-shadow:0 2px 18px rgba(10,30,20,.7)"><span class="eyebrow">BOLDOG ÜNNEPEKET! · KISZÁLLÍTÁS JANUÁRBAN</span>
 <h1 class="t">Karácsonyi ajándék bor és borcsomagok</h1><p class="s">Adventi és karácsonyi borcsomagok a klárafalvi borházból – becsomagolva, ajándéknak.</p>
 <a class="k-btn" href="#csomagok-aktiv">Karácsonyi csomagok →</a></div></div></div></section>
 <section class="lp-xp" id="csomagok-aktiv"><div class="xdeco" aria-hidden="true"><img src="https://stratoswebdesign.github.io/kontyos/img/deco/ornament-gold.svg" alt=""><img src="https://stratoswebdesign.github.io/kontyos/img/deco/holly.svg" alt=""><img src="https://stratoswebdesign.github.io/kontyos/img/deco/flake-gold.svg" alt=""><img src="https://stratoswebdesign.github.io/kontyos/img/deco/ornament-pink.svg" alt=""></div><div class="wrap"><div class="hd"><p class="kicker" style="--accent:#B08A2E">Karácsony</p><h2 class="k-h2">Karácsonyi borcsomagok</h2></div>

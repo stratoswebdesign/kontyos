@@ -5,6 +5,7 @@
 - Kiadás: „Kontyos 26” (`paris_28`, a `paris_27` másolata). `ky-header` (minden oldal): a `.ky .ky-pre-wrap .ky-evvege` sáv a `.ky-head` elé, szöveg: „KÖSZÖNJÜK NEKTEK EZT AZ ÉVET! · A DECEMBER 22. UTÁN LEADOTT RENDELÉSEKET JANUÁRBAN KISZÁLLÍTJUK.” (18:00-kor pontosítva, Artúr); mobilon (≤700 px) a második mondat új sorban, pötty nélkül (inline `<style>`). `ky-home` és `ky-page-karacsony`: a régi `.ky-pre` sáv kivéve (különben kettő lenne). A globális JS nem változott.
 - Mérés: 12 oldal + kosár, keresés, 404: mind `paris_28`, pontosan 1 `.xbar`, régi szöveg 0. Asztali és 390 px-es nézet rendben.
 - Visszaállítás januárban: a `ky-header` első sora törlendő (vagy új szöveg); a `src/build.py` `XMAS_BAR`-ja és a `shoprenter.py` pre-sávja ettől függetlenül még a régi karácsonyi sávot generálná.
+- 2026-12-23 (Artúr): a főoldali és a /karacsonyi-ajandek-bor hero felső felirata „ADVENT ÉS KARÁCSONY · DEC. 1–22.” → „BOLDOG ÜNNEPEKET! · KISZÁLLÍTÁS JANUÁRBAN” (élő `paris_28`-ban, `ky-home` + `ky-page-karacsony`).
 - Következő kiadás alapja: friss másolat a `paris_28`-ból.
 
 ## ÉLESÍTVE – 2026-12-17 ~14:45: Black Friday blokkok ki a sablonokból (aktív téma: „Kontyos 24”, `paris_26`)
